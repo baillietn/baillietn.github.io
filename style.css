@@ -73,6 +73,7 @@ ol {
 h1,
 h2,
 h3,
+h4,
 p,
 dl,
 dd {
@@ -93,6 +94,10 @@ dd {
 
 .mono {
     font-family: var(--mono);
+}
+
+.nowrap {
+    white-space: nowrap;
 }
 
 .soft {
@@ -303,12 +308,26 @@ dd {
     gap: 22px;
 }
 
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
 .hero h1 {
     font-size: clamp(34px, 4.4vw, 56px);
     line-height: 1.06;
     letter-spacing: -0.03em;
     font-weight: 700;
     text-wrap: balance;
+}
+
+.hero-sub {
+    max-width: 680px;
+    font-size: clamp(18px, 1.7vw, 21px);
+    line-height: 1.45;
+    font-weight: 500;
+    text-wrap: pretty;
 }
 
 .focus-chips {
@@ -381,7 +400,7 @@ dd {
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 14px;
 }
 
 /* Compact identity block: collapsed until the hero has scrolled away (wide screens only). */
@@ -396,22 +415,26 @@ dd {
 }
 
 .identity-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-bottom: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "head btn" "goal goal";
+    align-items: center;
+    gap: 8px 10px;
+    padding-bottom: 10px;
     border-bottom: 1px solid var(--line);
 }
 
 .identity-head {
+    grid-area: head;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    min-width: 0;
 }
 
 .identity-head img {
-    width: 56px;
-    height: 56px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     object-fit: cover;
     filter: grayscale(1);
@@ -425,14 +448,14 @@ dd {
 }
 
 .identity-name strong {
-    font-size: 17px;
+    font-size: 16px;
 }
 
 .identity-status {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--ok-ink);
 }
 
@@ -442,31 +465,33 @@ dd {
 }
 
 .identity-goal {
-    font-size: 14px;
-    line-height: 1.5;
+    grid-area: goal;
+    font-size: 13px;
+    line-height: 1.4;
     color: var(--soft);
 }
 
 .identity .btn {
-    align-self: flex-start;
-    min-height: 44px;
-    padding: 0 16px;
-    font-size: 15px;
+    grid-area: btn;
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
 }
 
 .side-section {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
 }
 
 .side-section.skills {
-    gap: 12px;
+    gap: 4px;
 }
 
 .side-section h2 {
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 12.5px;
+    line-height: 1.3;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -474,7 +499,8 @@ dd {
 }
 
 .side-section h3 {
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.3;
     color: var(--soft);
     font-weight: 500;
 }
@@ -486,9 +512,9 @@ dd {
 .skill-list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    font-size: 15px;
-    line-height: 1.4;
+    gap: 2px;
+    font-size: 13.5px;
+    line-height: 1.3;
 }
 
 .skill-list li {
@@ -504,38 +530,49 @@ dd {
 }
 
 .legend {
+    margin-top: 2px;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 11px;
+    line-height: 1.3;
     color: var(--soft);
 }
 
+/* The quality and its proof on the same line, to keep each item to two lines. */
 .work-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    font-size: 15px;
-    line-height: 1.35;
+    gap: 5px;
+    font-size: 12.5px;
+    line-height: 1.3;
 }
 
-.work-list li {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+.work-list strong {
+    margin-right: 6px;
+    font-size: 13.5px;
 }
 
 .work-list span {
-    font-size: 13px;
     color: var(--soft);
 }
 
 .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
     font-family: var(--mono);
-    font-size: 13px;
-    line-height: 1.7;
+    font-size: 11.5px;
+    line-height: 1.45;
+}
+
+.tools li {
+    padding: 0 5px;
+    border-radius: 4px;
+    background: var(--chip);
 }
 
 .spoken {
-    font-size: 14px;
+    font-size: 12.5px;
+    line-height: 1.3;
     color: var(--soft);
 }
 
@@ -553,11 +590,19 @@ dd {
         height: 300px;
     }
 
+    /* 340px rather than 300px: fewer wrapped lines, so the column fits without scrolling.
+       The hero's photo column follows, to keep both columns aligned. */
+    .hero-side,
+    .sidebar {
+        flex-basis: 340px;
+    }
+
     .sidebar {
         order: 0;
         position: sticky;
-        top: 96px;
-        max-height: calc(100vh - 112px);
+        /* Just below the 69px header, so the column fits from 800px of window height. */
+        top: 80px;
+        max-height: calc(100vh - 92px);
     }
 
     body.past-hero .identity {
@@ -729,6 +774,114 @@ dd {
 .steps span:last-child {
     font-size: 14px;
     color: var(--soft);
+}
+
+.abilities {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.abilities > h3 {
+    font-size: 18px;
+}
+
+.abilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 16px;
+}
+
+.ability {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ability h4 {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ok-ink);
+}
+
+.ability + .ability h4 {
+    color: var(--soft);
+}
+
+.ability ul {
+    list-style: disc;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
+    text-wrap: pretty;
+}
+
+.abilities-note {
+    font-size: 13px;
+    color: var(--soft);
+}
+
+/* Technical details: a native <details>, closed by default. */
+.tech-details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 52px;
+    padding: 0 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.tech-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.tech-details > summary::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 200ms ease;
+}
+
+.tech-details[open] > summary::after {
+    margin-top: 4px;
+    transform: rotate(-135deg);
+}
+
+.tech-details > summary:hover {
+    border-color: var(--accent);
+}
+
+.tech-details > summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.tech-details[open] > summary {
+    margin-bottom: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tech-details > summary::after {
+        transition: none;
+    }
 }
 
 .panels {

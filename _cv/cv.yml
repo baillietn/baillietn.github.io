@@ -40,16 +40,16 @@
 # metrics, tech, description) instead of dated entries.
 
 meta:
-  title: "Nicolas Bailliet — CV | LLM / Deep Learning — model training & inference"
-  description: "Nicolas Bailliet — CV. LLM training, architecture & inference. HilbertLM (LLMs from scratch), IRIT optimal-control internship, ENSEEIHT."
-  og_title: "Nicolas Bailliet — CV | LLM training, architecture & inference"
-  og_description: "LLM training, architecture & inference · HilbertLM · IRIT · ENSEEIHT — view the full CV."
+  title: "Nicolas Bailliet — CV | Data Scientist · ML & LLMs"
+  description: "Nicolas Bailliet — CV. Data Scientist · ML & LLMs. HilbertLM (LLMs from scratch), IRIT optimal-control internship, ENSEEIHT."
+  og_title: "Nicolas Bailliet — CV | Data Scientist · ML & LLMs"
+  og_description: "Data Scientist · ML & LLMs · HilbertLM · IRIT · ENSEEIHT — view the full CV."
   og_image: https://baillietn.github.io/figures/og-cv.png
   url: https://baillietn.github.io/cv/
 
 identity:
   name: Nicolas Bailliet
-  title: LLM engineer
+  title: "Data Scientist · ML & LLMs"
   photo: figures/Nicolas.jpg
   phone: "+33 6 51 75 16 99"
   email: nicolas.bailliet@etu.toulouse-inp.fr
@@ -78,7 +78,7 @@ availability:
     - Open to relocation
     - text: EU citizen
       hide_in: [classic-letter]
-  focus: "LLM engineering & agentic systems, MLOps, model fine-tuning"
+  focus: "Machine learning & deep learning · LLMs & NLP · Optimization"
 
 sections:
   - title: Professional Profile
@@ -87,16 +87,16 @@ sections:
       Final-year Master's student in Computer Science at ENSEEIHT, with a
       background in mathematics and numerical optimization. Built **HilbertLM**
       end to end **on a single desktop GPU**: custom tokenizer, pre-training on
-      20B tokens, fine-tuning and a live chatbot. Looking to build and deploy
-      **LLM and agentic systems** in production, and to **fine-tune models**
-      for the teams that use them.
+      20B tokens, fine-tuning and a live chatbot. Looking to apply **machine
+      learning and LLMs** to real data problems: building, evaluating and
+      deploying models with the teams that use them.
     # Shorter text for the Classic versions, where the summary must stay within 3 lines.
     classic_text: >-
       Final-year Master's student in Computer Science at ENSEEIHT, with a
       background in mathematics and optimization. Built HilbertLM end to end on
       a single desktop GPU: tokenizer, pre-training on 20B tokens, fine-tuning,
-      live chatbot. Looking to build, deploy and fine-tune LLM and agentic
-      systems in production.
+      live chatbot. Looking to apply machine learning and LLMs to real data
+      problems.
 
   - title: Professional Experience
     classic_title: Experience

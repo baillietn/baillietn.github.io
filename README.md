@@ -1,6 +1,6 @@
 # baillietn.github.io
 
-Personal portfolio and CV website for Nicolas Bailliet — LLM / Deep Learning — model training & inference.
+Personal portfolio and CV website for Nicolas Bailliet — Data Scientist · ML & LLMs.
 
 ## Project Structure
 

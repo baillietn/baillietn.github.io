@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nicolas Bailliet | LLM training and inference</title>
+    <title>Nicolas Bailliet | Data Scientist · ML &amp; LLMs</title>
     <meta name="description"
-        content="Nicolas Bailliet, LLM engineer and final-year Master's student (Diplôme d'Ingénieur) in Computer Science at ENSEEIHT, looking for a 6-month end-of-studies internship in LLM engineering from mid-March 2027. Built HilbertLM, a language model trained from scratch on a single desktop GPU.">
-    <meta property="og:title" content="Nicolas Bailliet | LLM Engineer">
+        content="Nicolas Bailliet, Data Scientist (ML &amp; LLMs) and final-year Master's student (Diplôme d'Ingénieur) in Computer Science at ENSEEIHT, looking for a 6-month end-of-studies internship in data science from mid-March 2027. Built HilbertLM, a language model trained from scratch on a single desktop GPU.">
+    <meta property="og:title" content="Nicolas Bailliet | Data Scientist · ML &amp; LLMs">
     <meta property="og:description"
-        content="Looking for a 6-month end-of-studies internship in LLM engineering from mid-March 2027. Built HilbertLM from scratch: two language models trained on 20B tokens, on a single desktop GPU.">
+        content="Looking for a 6-month end-of-studies internship in data science (machine learning, deep learning, LLMs) from mid-March 2027. Built HilbertLM from scratch: two language models trained on 20B tokens, on a single desktop GPU.">
     <meta property="og:url" content="https://baillietn.github.io">
     <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,12 +62,15 @@
             </div>
 
             <div class="hero-main">
-                <p class="eyebrow">Nicolas Bailliet · LLM engineer · ENSEEIHT</p>
-                <h1>I'm looking for a 6-month end-of-studies internship in LLM engineering, from March 2027.</h1>
+                <p class="eyebrow">Nicolas Bailliet · Data Scientist · ML &amp; LLMs</p>
+                <div class="hero-title">
+                    <h1>I trained a language model from scratch, on a single GPU.</h1>
+                    <p class="hero-sub">Final-year MSc student at ENSEEIHT, looking for a 6-month <span class="nowrap">end-of-studies</span> internship from mid-March 2027.</p>
+                </div>
                 <ul aria-label="What I want to work on" class="focus-chips">
-                    <li>LLM &amp; agentic systems</li>
-                    <li>MLOps</li>
-                    <li>Model fine-tuning</li>
+                    <li>Machine learning &amp; deep learning</li>
+                    <li>LLMs &amp; NLP</li>
+                    <li>Optimization &amp; numerical methods</li>
                 </ul>
                 <p class="hero-intro">I came to AI through mathematics, and I don't like using what I don't understand. So I set myself a challenge: <strong>build a language model from scratch, on a single desktop GPU</strong>, and learn every stage by doing it. That challenge became <a href="#hilbertlm">HilbertLM</a>.</p>
                 <div class="hero-actions">
@@ -95,7 +98,7 @@
                                     <span class="identity-status"><span aria-hidden="true" class="dot"></span>Available · March 2027</span>
                                 </div>
                             </div>
-                            <p class="identity-goal">6-month end-of-studies internship: LLM &amp; agentic systems, MLOps, fine-tuning.</p>
+                            <p class="identity-goal">6-month end-of-studies internship in data science: machine learning, deep learning, LLMs.</p>
                             <a href="mailto:nicolas.bailliet@etu.toulouse-inp.fr" class="btn btn-primary">Email me</a>
                         </div>
                     </div>
@@ -130,7 +133,9 @@
 
                     <section aria-labelledby="sk-tools" class="side-section">
                         <h2 id="sk-tools">Tools</h2>
-                        <p class="tools">Python · PyTorch · HuggingFace · Transformer Engine · Flash Attention · JAX/Flax · NumPy · scikit-learn · Julia · SQL · Git · Linux</p>
+                        <ul class="tools">
+                            <li>Python</li><li>PyTorch</li><li>HuggingFace</li><li>Transformer Engine</li><li>Flash Attention</li><li>JAX/Flax</li><li>NumPy</li><li>scikit-learn</li><li>Julia</li><li>SQL</li><li>Git</li><li>Linux</li>
+                        </ul>
                         <p class="spoken">French, native · English, professional</p>
                     </section>
 
@@ -180,12 +185,12 @@
                             <p class="lead-sub">Two decoder-only language models, 135M and 163M parameters, trained from scratch.</p>
                         </div>
 
-                        <img src="figures/poster_hilbert.png" alt="HilbertLM project visual: a glowing blue vortex" class="poster">
-
                         <div class="project-actions">
                             <a href="https://baillietn.github.io/HilbertLM-Lab/" class="btn btn-primary">Try the chatbot ↗</a>
                             <a href="https://huggingface.co/collections/baillietn/hilbertlm" class="btn btn-outline">Weights on HuggingFace ↗</a>
                         </div>
+
+                        <img src="figures/poster_hilbert.png" alt="HilbertLM project visual: a glowing blue vortex" class="poster">
 
                         <dl class="stats">
                             <div><dt>tokens of training text</dt><dd>20B</dd></div>
@@ -201,50 +206,77 @@
                             <li class="card"><span class="step-label">04 / serving</span><strong>Base &amp; Chat, BF16 + FP8</strong><span>Streaming chatbot online</span></li>
                         </ol>
 
-                        <div class="panels">
-                            <div class="card panel">
-                                <h3>Training data, stage by stage</h3>
-                                <div class="chart-legend">
-                                    <span><span aria-hidden="true" class="swatch web"></span>Web</span>
-                                    <span><span aria-hidden="true" class="swatch code"></span>Code</span>
-                                    <span><span aria-hidden="true" class="swatch know"></span>Knowledge</span>
-                                    <span><span aria-hidden="true" class="swatch math"></span>Math</span>
+                        <div class="abilities">
+                            <h3>What it can and can't do</h3>
+                            <div class="abilities-grid">
+                                <div class="card ability">
+                                    <h4>Can</h4>
+                                    <ul>
+                                        <li>Writes fluent English that stays on topic.</li>
+                                        <li>Keeps general knowledge in its weights: it knows a rectangle's area is length × width.</li>
+                                        <li>Holds short conversations (Chat models).</li>
+                                    </ul>
                                 </div>
-                                <div class="chart">
-                                    <div class="chart-row">
-                                        <span>S1 · 8B</span>
-                                        <div role="img" aria-label="Stage 1, 8B tokens: web 85%, code 15%" class="bar" style="width: 100%"><span class="web" style="flex: 85"></span><span class="code" style="flex: 15"></span></div>
-                                    </div>
-                                    <div class="chart-row">
-                                        <span>S2 · 6B</span>
-                                        <div role="img" aria-label="Stage 2, 6B tokens: web 70%, code 20%, knowledge 10%" class="bar" style="width: 75%"><span class="web" style="flex: 70"></span><span class="code" style="flex: 20"></span><span class="know" style="flex: 10"></span></div>
-                                    </div>
-                                    <div class="chart-row">
-                                        <span>S3 · 4B</span>
-                                        <div role="img" aria-label="Stage 3, 4B tokens: web 55%, code 20%, knowledge 10%, math 15%" class="bar" style="width: 50%"><span class="web" style="flex: 55"></span><span class="code" style="flex: 20"></span><span class="know" style="flex: 10"></span><span class="math" style="flex: 15"></span></div>
-                                    </div>
-                                    <div class="chart-row">
-                                        <span>S4 · 2B</span>
-                                        <div role="img" aria-label="Stage 4, 2B tokens: web 35%, code 20%, knowledge 25%, math 20%" class="bar" style="width: 25%"><span class="web" style="flex: 35"></span><span class="code" style="flex: 20"></span><span class="know" style="flex: 25"></span><span class="math" style="flex: 20"></span></div>
-                                    </div>
+                                <div class="card ability">
+                                    <h4>Can't (yet)</h4>
+                                    <ul>
+                                        <li>Arithmetic: it knows the area formula but can't compute 2 × 2.</li>
+                                        <li>Code: writes simple Python functions like factorial, but gets them wrong about half the time.</li>
+                                        <li>Maths and multi-step reasoning.</li>
+                                        <li>Languages other than English (English-only tokenizer).</li>
+                                    </ul>
                                 </div>
-                                <p class="chart-note">Bar length is the stage's share of the 20B tokens. Each stage adds more knowledge and math.</p>
                             </div>
-
-                            <div class="panel-deep">
-                                <h3>Architecture</h3>
-                                <dl class="arch">
-                                    <dt>Parameters</dt><dd>135M BF16 · 163M FP8</dd>
-                                    <dt>Layers</dt><dd>30</dd>
-                                    <dt>Attention</dt><dd>GQA 9Q / 3KV · RoPE</dd>
-                                    <dt>FFN</dt><dd>SwiGLU</dd>
-                                    <dt>Hidden · ctx</dt><dd>576 · 2,048</dd>
-                                    <dt>Optimizer</dt><dd>AdamW · LR 3e-3 cosine</dd>
-                                    <dt>Batch</dt><dd>524,288 tokens</dd>
-                                    <dt>Kernels</dt><dd>Flash Attention 3 · TE</dd>
-                                </dl>
-                            </div>
+                            <p class="abilities-note">Qualitative observations from manual testing, typical of a model this size.</p>
                         </div>
+
+                        <details class="tech-details">
+                            <summary>Technical details: training data &amp; architecture</summary>
+                            <div class="panels">
+                                <div class="card panel">
+                                    <h3>Training data, stage by stage</h3>
+                                    <div class="chart-legend">
+                                        <span><span aria-hidden="true" class="swatch web"></span>Web</span>
+                                        <span><span aria-hidden="true" class="swatch code"></span>Code</span>
+                                        <span><span aria-hidden="true" class="swatch know"></span>Knowledge</span>
+                                        <span><span aria-hidden="true" class="swatch math"></span>Math</span>
+                                    </div>
+                                    <div class="chart">
+                                        <div class="chart-row">
+                                            <span>S1 · 8B</span>
+                                            <div role="img" aria-label="Stage 1, 8B tokens: web 85%, code 15%" class="bar" style="width: 100%"><span class="web" style="flex: 85"></span><span class="code" style="flex: 15"></span></div>
+                                        </div>
+                                        <div class="chart-row">
+                                            <span>S2 · 6B</span>
+                                            <div role="img" aria-label="Stage 2, 6B tokens: web 70%, code 20%, knowledge 10%" class="bar" style="width: 75%"><span class="web" style="flex: 70"></span><span class="code" style="flex: 20"></span><span class="know" style="flex: 10"></span></div>
+                                        </div>
+                                        <div class="chart-row">
+                                            <span>S3 · 4B</span>
+                                            <div role="img" aria-label="Stage 3, 4B tokens: web 55%, code 20%, knowledge 10%, math 15%" class="bar" style="width: 50%"><span class="web" style="flex: 55"></span><span class="code" style="flex: 20"></span><span class="know" style="flex: 10"></span><span class="math" style="flex: 15"></span></div>
+                                        </div>
+                                        <div class="chart-row">
+                                            <span>S4 · 2B</span>
+                                            <div role="img" aria-label="Stage 4, 2B tokens: web 35%, code 20%, knowledge 25%, math 20%" class="bar" style="width: 25%"><span class="web" style="flex: 35"></span><span class="code" style="flex: 20"></span><span class="know" style="flex: 25"></span><span class="math" style="flex: 20"></span></div>
+                                        </div>
+                                    </div>
+                                    <p class="chart-note">Bar length is the stage's share of the 20B tokens. Each stage adds more knowledge and math.</p>
+                                </div>
+
+                                <div class="panel-deep">
+                                    <h3>Architecture</h3>
+                                    <dl class="arch">
+                                        <dt>Parameters</dt><dd>135M BF16 · 163M FP8</dd>
+                                        <dt>Layers</dt><dd>30</dd>
+                                        <dt>Attention</dt><dd>GQA 9Q / 3KV · RoPE</dd>
+                                        <dt>FFN</dt><dd>SwiGLU</dd>
+                                        <dt>Hidden · ctx</dt><dd>576 · 2,048</dd>
+                                        <dt>Optimizer</dt><dd>AdamW · LR 3e-3 cosine</dd>
+                                        <dt>Batch</dt><dd>524,288 tokens</dd>
+                                        <dt>Kernels</dt><dd>Flash Attention 3 · TE</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </details>
 
                         <div class="card models">
                             <div class="models-head">
@@ -355,8 +387,8 @@
             <div class="contact-panel">
                 <div class="contact-text">
                     <p class="eyebrow">Contact</p>
-                    <h2>Training, inference or agents: let's talk.</h2>
-                    <p>Internships from mid-March 2027, research collaborations, or anything LLM.</p>
+                    <h2>Data, models or LLMs: let's talk.</h2>
+                    <p>Internships from mid-March 2027, research collaborations, or anything ML.</p>
                 </div>
                 <div class="contact-actions">
                     <a href="mailto:nicolas.bailliet@etu.toulouse-inp.fr" class="contact-email">Email me</a>
