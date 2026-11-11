@@ -94,8 +94,9 @@
     break-after: avoid;
 }
 
+/* Flush left: without hyphenation, justified lines open wide gaps between words. */
 .classic-cv .justify {
-    text-align: justify;
+    text-align: left;
 }
 
 .classic-cv .c-entries {
@@ -122,6 +123,10 @@
     flex: none;
 }
 
+.classic-cv .stack em {
+    font-style: italic;
+}
+
 .classic-cv .italic {
     font-style: italic;
 }
@@ -132,7 +137,7 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    text-align: justify;
+    text-align: left;
     list-style-type: "•  ";
 }
 

@@ -7,7 +7,7 @@ Published (commit them):
   cv/cv-nicolas-bailliet.pdf                  designed CV, A4
   cv/cv-nicolas-bailliet-classic-a4.pdf       Classic CV (sober, one column), A4
   cv/cv-nicolas-bailliet-classic-letter.pdf   Classic CV, US Letter
-  figures/og-cv.png                           the share image (loads its fonts from Google Fonts)
+  figures/og-cv.jpg                           the share image (loads its fonts from Google Fonts)
 
 Every PDF must fit on one page. After generating, the outputs are checked: the summary
 reads back word for word from each PDF, and words the site must not use are absent.
@@ -39,10 +39,9 @@ PDFS = {
 }
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-# Words the published site must not contain (the sober CV is called Classic, and the
-# internship search is no longer limited to other countries).
-FORBIDDEN = {"ATS": r"\bATS\b", "outside France": r"(?i)outside France", "abroad": r"(?i)\babroad\b",
-             "third-year": r"(?i)third-year"}
+# Words the published site must not contain: the sober CV is called Classic, and "abroad" is
+# relative to the reader's country (the search is written "outside France" instead).
+FORBIDDEN = {"ATS": r"\bATS\b", "abroad": r"(?i)\babroad\b", "third-year": r"(?i)third-year"}
 
 # Screen-mode styles for the CV thumbnail of the share image.
 OG_THUMBNAIL_STYLES = """
@@ -89,13 +88,15 @@ def select(cv, version):
 # ── Template helpers ──
 
 def inline(text):
-    """Escape text, then turn **bold** into <strong>."""
-    return Markup(re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", str(escape(text))))
+    """Escape text, turn **bold** into <strong>, set typographic apostrophes, and keep
+    hyphenated words whole (see keep_hyphenated_words_whole)."""
+    html = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", str(escape(text.replace("'", "’"))))
+    return Markup(keep_hyphenated_words_whole(html))
 
 
 def plain(text):
-    """Text without inline markup."""
-    return text.replace("**", "")
+    """Text without inline markup, with typographic apostrophes (as LaTeX would set them)."""
+    return text.replace("**", "").replace("'", "’")
 
 
 def bare_url(url):
@@ -112,11 +113,14 @@ def parse_date(value):
 
 
 def design_dates(start, end, expected=False):
-    """Date range on the designed CV: months within one year ('Jun–Aug 2025'), years otherwise
+    """Date range on the designed CV: months within one year ('Jun–Aug 2025'), months and years
+    for a range shorter than a year across two years ('Sep 2026–Feb 2027'), years otherwise
     ('2023–Present', '2023–2027 (expected)')."""
     s, e = parse_date(start), parse_date(end)
     if e and s[0] == e[0] and s[1] and e[1]:
         text = f"{MONTHS[s[1] - 1]}–{MONTHS[e[1] - 1]} {s[0]}"
+    elif e and s[1] and e[1] and (e[0] - s[0]) * 12 + e[1] - s[1] < 12:
+        text = f"{MONTHS[s[1] - 1]} {s[0]}–{MONTHS[e[1] - 1]} {e[0]}"
     else:
         text = f"{s[0]}–{e[0] if e else 'Present'}"
     return f"{text} (expected)" if expected else text
@@ -222,12 +226,14 @@ def make_share_image(browser, env, cv_page, out):
     context.close()
 
     card = write(LOCAL / "og-card.html", env.get_template("og.html.j2").render(thumb=(LOCAL / "og-thumb.png").as_uri()))
-    context = browser.new_context(viewport={"width": 1200, "height": 630}, device_scale_factor=2)
+    # 1200x630 at scale 1, in JPEG: the size Open Graph expects, light enough for link previews
+    # (the gradient background compresses badly in PNG).
+    context = browser.new_context(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
     page = context.new_page()
     page.goto(card.as_uri(), wait_until="networkidle")
     page.evaluate("() => document.fonts.ready.then(() => true)")
     page.wait_for_timeout(250)
-    data = page.screenshot()
+    data = page.screenshot(type="jpeg", quality=85)
     context.close()
     if not out.exists() or out.read_bytes() != data:
         out.write_bytes(data)
@@ -305,7 +311,7 @@ def main():
         cmu = ("400 14px 'CMU Serif'", "700 14px 'CMU Serif'", "italic 400 14px 'CMU Serif'")
         outputs.append(print_pdf(browser, classic_a4, PDFS["classic-a4"], fonts=cmu))
         outputs.append(print_pdf(browser, classic_letter, PDFS["classic-letter"], fonts=cmu))
-        outputs.append(make_share_image(browser, env, page, ROOT / "figures" / "og-cv.png"))
+        outputs.append(make_share_image(browser, env, page, ROOT / "figures" / "og-cv.jpg"))
         browser.close()
 
     for path in outputs:

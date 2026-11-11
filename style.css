@@ -1,4 +1,4 @@
-/* Portfolio. Values come from _design/mockups/Portfolio.dc.html.
+/* Portfolio. Values come from private/_design/mockups/Portfolio.dc.html (local, not in git).
    The two themes change only colours: layout and content are identical. */
 
 :root {
@@ -46,6 +46,11 @@
     --code: #5BB3C3;
     --know: #B5E3EA;
     --math: #F0A050;
+}
+
+/* Anchor targets land below the 69px sticky header. */
+html {
+    scroll-padding-top: 88px;
 }
 
 body {
@@ -117,6 +122,8 @@ dd {
 .btn {
     display: inline-flex;
     align-items: center;
+    /* A flex container drops the space before the ↗ span. */
+    gap: 0.3em;
     min-height: 48px;
     padding: 0 22px;
     border-radius: 8px;
@@ -368,6 +375,37 @@ dd {
     align-items: center;
 }
 
+.hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.hero-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    padding: 10px 0;
+}
+
+.hero-links svg {
+    flex: none;
+}
+
+/* Brand colours for the logos: LinkedIn blue, Hugging Face's own emoji. */
+.hero-links .icon-linkedin {
+    color: #0A66C2;
+}
+
+.hf-emoji {
+    font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+    font-size: 18px;
+    line-height: 1;
+}
+
 .hero-facts {
     display: flex;
     flex-wrap: wrap;
@@ -400,7 +438,7 @@ dd {
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 13px;
 }
 
 /* Compact identity block: collapsed until the hero has scrolled away (wide screens only). */
@@ -481,16 +519,16 @@ dd {
 .side-section {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
 }
 
 .side-section.skills {
-    gap: 4px;
+    gap: 8px;
 }
 
 .side-section h2 {
     font-family: var(--mono);
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.3;
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -499,22 +537,22 @@ dd {
 }
 
 .side-section h3 {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.3;
     color: var(--soft);
     font-weight: 500;
 }
 
 .side-section h3 + ul + h3 {
-    margin-top: 4px;
+    margin-top: 6px;
 }
 
 .skill-list {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    font-size: 13.5px;
-    line-height: 1.3;
+    gap: 3px;
+    font-size: 15px;
+    line-height: 1.4;
 }
 
 .skill-list li {
@@ -532,7 +570,7 @@ dd {
 .legend {
     margin-top: 2px;
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.3;
     color: var(--soft);
 }
@@ -541,14 +579,14 @@ dd {
 .work-list {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    font-size: 12.5px;
-    line-height: 1.3;
+    gap: 4px;
+    font-size: 14px;
+    line-height: 1.45;
 }
 
 .work-list strong {
     margin-right: 6px;
-    font-size: 13.5px;
+    font-size: 15px;
 }
 
 .work-list span {
@@ -558,21 +596,43 @@ dd {
 .tools {
     display: flex;
     flex-wrap: wrap;
-    gap: 3px;
+    gap: 5px;
     font-family: var(--mono);
-    font-size: 11.5px;
-    line-height: 1.45;
+    font-size: 12.5px;
+    line-height: 1.6;
 }
 
 .tools li {
-    padding: 0 5px;
+    padding: 1px 7px;
     border-radius: 4px;
     background: var(--chip);
 }
 
-.spoken {
-    font-size: 12.5px;
-    line-height: 1.3;
+/* Languages: a flag, the language and its level, at the size of the skills. */
+.lang-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.lang-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lang-list .flag {
+    width: 22px;
+    height: 15px;
+    flex: none;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+.lang-list span {
+    margin-left: auto;
     color: var(--soft);
 }
 
@@ -600,7 +660,8 @@ dd {
     .sidebar {
         order: 0;
         position: sticky;
-        /* Just below the 69px header, so the column fits from 800px of window height. */
+        /* Just below the 69px header. The column is sized to fit whole from 944px of window
+           height (a 1920x1080 screen with the browser toolbars). */
         top: 80px;
         max-height: calc(100vh - 92px);
     }
@@ -610,6 +671,77 @@ dd {
         opacity: 1;
         visibility: visible;
         transition: max-height 300ms ease, opacity 300ms ease, visibility 0s;
+    }
+}
+
+/* Pin the sidebar only when the window is tall enough to show it whole (852px + 92px). */
+@media (min-width: 1000px) and (max-height: 943px) {
+    .sidebar {
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+
+    /* The sidebar scrolls with the page here, so the identity block would only push the skills
+       down as the hero leaves the screen. */
+    body.past-hero .identity {
+        max-height: 0;
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Phones: a one-row header, a small photo beside the badge, and the actions right after the
+   title, so the headline and "Email me" fit in the first screen. */
+@media (max-width: 640px) {
+    .nav-inner {
+        padding: 12px 16px;
+        flex-wrap: nowrap;
+    }
+
+    .site-nav > a:not(.nav-cv) {
+        display: none;
+    }
+
+    .hero {
+        padding: 28px 16px 48px;
+        gap: 24px;
+    }
+
+    .hero-side {
+        flex-direction: row;
+        align-items: center;
+        flex-basis: 100%;
+    }
+
+    .hero-photo {
+        width: 64px;
+        height: 64px;
+    }
+
+    /* The name is already in the header; the field is in the sentence under the title. */
+    .hero .eyebrow {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-sub {
+        font-size: 17px;
+        line-height: 1.4;
+    }
+
+    .available {
+        align-self: center;
+    }
+
+    .focus-chips,
+    .hero-intro,
+    .hero-links,
+    .hero-facts {
+        order: 1;
     }
 }
 
@@ -658,7 +790,15 @@ dd {
     font-size: 15px;
 }
 
+.job-intro {
+    max-width: 70ch;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--soft);
+}
+
 .job ul {
+    max-width: 70ch;
     list-style: disc;
     margin: 4px 0 0;
     padding-left: 20px;
@@ -820,6 +960,34 @@ dd {
     gap: 6px;
     font-size: 15px;
     text-wrap: pretty;
+}
+
+/* Training curves: the figure keeps its white background in both themes. */
+.training-figure {
+    margin: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.training-figure img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.training-figure figcaption {
+    max-width: 70ch;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--soft);
+}
+
+.training-figure figcaption a {
+    color: var(--accent);
+    font-weight: 600;
 }
 
 .abilities-note {
@@ -1048,6 +1216,13 @@ dd {
 
 .models tbody tr {
     border-top: 1px solid var(--hair);
+}
+
+.models-note {
+    padding: 12px 22px 16px;
+    border-top: 1px solid var(--hair);
+    font-size: 13px;
+    color: var(--soft);
 }
 
 .models td a {

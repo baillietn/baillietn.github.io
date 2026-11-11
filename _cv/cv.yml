@@ -17,7 +17,9 @@
 #     classic_title: Publications  # optional: another heading in the Classic versions
 #     entries:                     # a list of entries ...
 #       - title: "..."             #   (all fields but `title` are optional)
+#         classic_title: "..."       # optional: another title in the Classic versions
 #         organization: "..."
+#         classic_organization: "..."  # optional: another employer line in the Classic versions
 #         location: "..."            # city
 #         country: "..."             # shown after the city in the Classic versions
 #         start: "2026-01"
@@ -40,16 +42,16 @@
 # metrics, tech, description) instead of dated entries.
 
 meta:
-  title: "Nicolas Bailliet — CV | Data Scientist · ML & LLMs"
-  description: "Nicolas Bailliet — CV. Data Scientist · ML & LLMs. HilbertLM (LLMs from scratch), IRIT optimal-control internship, ENSEEIHT."
-  og_title: "Nicolas Bailliet — CV | Data Scientist · ML & LLMs"
-  og_description: "Data Scientist · ML & LLMs · HilbertLM · IRIT · ENSEEIHT — view the full CV."
-  og_image: https://baillietn.github.io/figures/og-cv.png
+  title: "Nicolas Bailliet — CV | LLM Engineering & Data Science"
+  description: "Nicolas Bailliet — CV. LLM Engineering & Data Science. HilbertLM (LLMs from scratch), Data Scientist intern at the DataLab of the Présidence de la République Française, ENSEEIHT."
+  og_title: "Nicolas Bailliet — CV | LLM Engineering & Data Science"
+  og_description: "LLM Engineering & Data Science · HilbertLM · DataLab, Présidence de la République Française · ENSEEIHT — view the full CV."
+  og_image: https://baillietn.github.io/figures/og-cv.jpg
   url: https://baillietn.github.io/cv/
 
 identity:
   name: Nicolas Bailliet
-  title: "Data Scientist · ML & LLMs"
+  title: "LLM Engineering & Data Science"
   photo: figures/Nicolas.jpg
   phone: "+33 6 51 75 16 99"
   email: nicolas.bailliet@etu.toulouse-inp.fr
@@ -69,38 +71,65 @@ identity:
       url: https://baillietn.github.io
 
 availability:
-  badge: "Open to internship · March 2027"
-  seeking: "Seeking a 6-month end-of-studies internship from mid-March 2027"
-  # Joined after `seeking` with " · ".
+  badge: "Open to internship · mid-March 2027"
+  seeking: "Seeking a 6-month end-of-studies internship in LLM engineering outside France from mid-March 2027"
+  # Under `seeking` on the Design CV (joined with " · "), after it on the Classic ones (" | ").
   details:
+    - text: Flexible start
+      hide_in: [classic]
+    - text: EU citizen
+      hide_in: [classic-letter]    # Letter is the US/Canada version
+    - Open to relocation
     - text: Based in Paris
       hide_in: [classic]           # the city is already in the Classic contact line
-    - Open to relocation
-    - text: EU citizen
-      hide_in: [classic-letter]
-  focus: "Machine learning & deep learning · LLMs & NLP · Optimization"
+    - text: Mandatory internship, school agreement
+      hide_in: [classic-letter]    # an EU employer's question; Letter is the US/Canada version
 
 sections:
   - title: Professional Profile
     classic_title: Summary
     text: >-
-      Final-year Master's student in Computer Science at ENSEEIHT, with a
-      background in mathematics and numerical optimization. Built **HilbertLM**
-      end to end **on a single desktop GPU**: custom tokenizer, pre-training on
-      20B tokens, fine-tuning and a live chatbot. Looking to apply **machine
-      learning and LLMs** to real data problems: building, evaluating and
-      deploying models with the teams that use them.
+      Engineering student (MSc equivalent) in Computer Science at ENSEEIHT, with a background in
+      mathematics and numerical optimization, now a **Data Scientist intern** at
+      the DataLab of the Présidence de la République Française (French Presidency) during a
+      gap year. Built **HilbertLM**, two language models trained from scratch **on a
+      single desktop GPU**: custom tokenizer, pre-training on 20B tokens,
+      fine-tuning and a live chatbot.
+      Looking for an **LLM engineering** internship outside France: training,
+      evaluating and serving language models.
     # Shorter text for the Classic versions, where the summary must stay within 3 lines.
     classic_text: >-
-      Final-year Master's student in Computer Science at ENSEEIHT, with a
-      background in mathematics and optimization. Built HilbertLM end to end on
-      a single desktop GPU: tokenizer, pre-training on 20B tokens, fine-tuning,
-      live chatbot. Looking to apply machine learning and LLMs to real data
-      problems.
+      ENSEEIHT engineering student (MSc equivalent), Data Scientist intern at the Présidence de la
+      République Française (gap year). Built HilbertLM, two
+      language models trained from scratch on one desktop GPU: tokenizer,
+      pre-training on 20B tokens, fine-tuning, live chatbot. Looking for an LLM
+      engineering internship.
 
   - title: Professional Experience
     classic_title: Experience
     entries:
+      - title: "Data Scientist Intern · Présidence de la République Française"
+        classic_title: "Data Scientist Intern"
+        organization: DataLab
+        classic_organization: "Présidence de la République Française (French Presidency), DataLab"
+        location: Paris
+        country: France
+        start: "2026-09"
+        end: "2027-02"
+        tech: [vLLM, FastAPI, React, Podman, CI/CD]
+        bullets:
+          - >-
+            Work on three AI projects: a multimodal conversational agent, image
+            generation and analysis, and the evolution of an open-source
+            speech-to-text tool.
+          - >-
+            Build web applications combining AI and data for the Présidence's four
+            directorates, in close contact with their users: agile method, short
+            sprints, and continuous improvement driven by user feedback.
+          - text: >-
+              Design evaluations of our applications: decide what to measure and
+              why, pick a baseline and metrics, then report results and their
+              limits.
       - title: "Research Engineer Intern — Optimal Control & Scientific Computing"
         organization: IRIT / ENSEEIHT
         location: Toulouse
@@ -110,47 +139,20 @@ sections:
         tech: [Julia, JuMP]
         bullets:
           - text: >-
-              Enhanced and validated an open-source Julia optimal-control solver
-              library, across two axes: software maintenance (bug fixing) and
-              numerical validation.
+              Contributed to control-toolbox, an open-source Julia ecosystem for
+              optimal control: bug fixing and numerical validation.
             hide_in: [classic]
           - >-
-            Built an automated benchmark looping over 15 control problems:
-            convergence checks for both the solver and JuMP (reference Julia
-            modeling language), initialization comparison, and relative error
-            in the L² norm on the state x and control u between the two
-            solvers.
+            Started and co-developed a test suite against JuMP over 15 problems
+            (objective, initialization, L² error per component), merged into
+            control-toolbox, surfacing solver failures and model mismatches.
           - text: >-
-              Investigated an Earth-to-Moon transfer modeled as the Restricted
-              Three-Body Problem (CR3BP); implemented regularization to smooth
-              singularities and scoped solver limitations for future work.
+              Investigated an Earth-to-Moon transfer modeled as the circular
+              restricted three-body problem (CR3BP): regularization to smooth
+              singularities, solver limits scoped.
+            hide_in: [classic, design-a4]          # on the portfolio only
+          - text: Wrote unit tests and API docs through pull requests and peer reviews.
             hide_in: [classic]
-          - >-
-            Contributed unit tests & API documentation via GitHub (commits,
-            Pull Requests, peer reviews), positive team feedback for surfacing
-            critical bugs.
-
-  - title: Education
-    entries:
-      - degree: "Diplôme d'Ingénieur (MSc equivalent), Computer Science & Engineering"
-        school: "ENSEEIHT (INP Toulouse)"
-        location: Toulouse
-        country: France
-        start: "2023-09"
-        end: "2027-09"
-        expected: true
-        description: >-
-          ML algorithms, numerical methods, optimization, HPC, big data systems.
-          Includes a required 6-month end-of-studies internship.
-      - degree: "Classes Préparatoires (CPGE), Mathematics & Physics"
-        school: "Lycée Chaptal"
-        location: Paris
-        country: France
-        start: "2020-09"
-        end: "2023-07"
-        description: >-
-          Intensive undergraduate program in mathematics and physics, preparing
-          for the competitive entrance exams to French engineering schools.
 
   - title: Projects
     style: projects
@@ -161,38 +163,44 @@ sections:
           - label: Live demo
             url: https://baillietn.github.io/HilbertLM-Lab/
             display: baillietn.github.io/HilbertLM-Lab
-          - label: HuggingFace
+          - label: Hugging Face
             url: https://huggingface.co/collections/baillietn/hilbertlm
             display: huggingface.co/collections/baillietn/hilbertlm
+        start: "2026-02"
+        end: "2026-03"
         metrics:
-          - "135M & 163M params"
-          - "20B tokens trained"
-          - "~70h · RTX 5080"
-          - "79K tok/s throughput"
-          - "4 models on HF Hub"
-        tech: [Python, PyTorch, Transformer Engine, Flash Attention 3, FP8, HuggingFace, BPE]
+          - "20B tokens"
+          - "about 70 h and 79K tok/s on one RTX 5080 (135M)"
+          - "4 models on Hugging Face"
+        tech: [Python, PyTorch, Transformer Engine, PyTorch SDPA, FP8, Hugging Face, BPE]
         description: >-
-          Two decoder-only transformers built entirely from scratch. 30-layer
-          architecture: GQA (9Q/3KV heads), RoPE, SwiGLU — custom BPE tokenizer
-          (49K vocab). 4-stage curriculum pre-training (FineWeb-Edu,
-          Python-Edu, FineMath, Cosmopedia-v2) + SFT on 100M conversational
-          tokens (SmolTalk). Loss landscape visualization via PCA on
-          checkpoints. Deployed as Base & Chat variants (BF16 + FP8) on
-          HuggingFace Hub with streaming chatbot interface.
+          Two decoder-only transformers trained from scratch, Llama-style
+          architecture modeled on SmolLM-135M: 30 layers, GQA (9Q/3KV heads),
+          RoPE, SwiGLU, custom BPE tokenizer (49K vocab). 4-stage curriculum
+          pre-training on 20B tokens (FineWeb-Edu, Python-Edu, FineMath,
+          Cosmopedia-v2); 163M variant trained in FP8 with Transformer Engine,
+          embeddings untied as tying was unstable in FP8.
+          Recovered from a divergence when math data entered, by restarting from
+          an earlier checkpoint with half the learning rate. SFT on 100M tokens
+          (75% SmolTalk); Chat model served as a streaming chatbot from a Docker
+          Hugging Face Space.
         bullets:
           - >-
-            Two decoder-only transformers built entirely from scratch. 30-layer
-            architecture: GQA (9Q/3KV heads), RoPE, SwiGLU; custom BPE
-            tokenizer (49K vocab).
+            Built two decoder-only transformers from scratch, a Llama-style
+            architecture modeled on SmolLM-135M: 30 layers, GQA (9Q/3KV heads),
+            RoPE, SwiGLU; custom BPE tokenizer (49K vocab).
           - >-
-            4-stage curriculum pre-training (FineWeb-Edu, Python-Edu, FineMath,
-            Cosmopedia-v2) + SFT on 100M conversational tokens (SmolTalk).
-          - text: "Loss landscape visualization via PCA on checkpoints."
-            hide_in: [classic]
+            Pre-trained on 20B tokens with a 4-stage curriculum (FineWeb-Edu,
+            Python-Edu, FineMath, Cosmopedia-v2); trained the 163M variant in FP8,
+            untying the embeddings that were unstable in FP8.
+          - text: >-
+              Recovered from a divergence on math data: restarted from a
+              checkpoint at half the learning rate.
           - >-
-            Deployed as Base & Chat variants (BF16 + FP8) on HuggingFace Hub
-            with a streaming chatbot interface.
-      - title: "Soprasteria–ENSEEIHT · Water Quality IBD Prediction"
+            Fine-tuned with SFT (100M tokens, 75% SmolTalk); served as a
+            streaming chatbot from a Docker Space.
+      - title: "Sopra Steria–ENSEEIHT · Water Quality IBD Prediction"
+        hide_in: [classic]
         tech: [Python, TensorFlow/Keras, scikit-learn, pandas]
         description: >-
           Neural network predicting Biological Diatom Index for river ecosystem
@@ -206,33 +214,52 @@ sections:
           attention mechanisms, transformers, semantic segmentation, GANs/WGAN,
           quantile regression, learning-to-rank (RankNet + curriculum learning).
       - title: "Stochastic Filtering & Data Assimilation"
-        hide_in: [classic]
+        hide_in: [classic, design-a4]
         tech: [Python, JAX, Flax, NumPy]
         description: >-
           4 notebooks: Kalman Filter, Ensemble Kalman Filter (Lorenz dynamics),
           score-based diffusion models (JAX/Flax), PageRank via Markov chains.
       - title: "Optimal Control — Course Materials & Orbital Transfer"
-        hide_in: [classic]
+        hide_in: [classic, design-a4]
         tech: [Julia, DifferentialEquations.jl, NLsolve.jl, ForwardDiff.jl]
         description: >-
           6 practical modules: ODEs, shooting methods, MPC, automatic
           differentiation, Runge-Kutta schemes. Orbital transfer optimization
           (Hohmann transfer, 3D trajectory modeling).
 
+  - title: Education
+    entries:
+      - degree: "Diplôme d’Ingénieur (MSc equivalent), Computer Science & Engineering"
+        school: "ENSEEIHT (INP Toulouse)"
+        location: Toulouse
+        country: France
+        start: "2023-09"
+        end: "2027-09"
+        expected: true
+        description: "Deep learning, machine learning, numerical methods, optimization, HPC, big data. Gap year 2026–27."
+      - degree: "Classes Préparatoires (CPGE), Mathematics & Physics"
+        hide_in: [classic-letter]    # means little to a US/Canada reader; frees room for the evaluation bullet
+        school: "Lycée Chaptal"
+        location: Paris
+        country: France
+        start: "2020-09"
+        end: "2023-07"
+        description: "Intensive undergraduate program preparing for the competitive entrance exams to engineering schools."
+
 # Sidebar. A skill is either a plain keyword or {name, level};
 # levels are Advanced, Proficient or Intermediate.
 skills:
   - category: "Machine Learning & LLMs"
     items:
-      - name: "LLM architecture (GQA · RoPE · SwiGLU)"
+      - name: "LLM architecture (GQA, RoPE, SwiGLU)"
         level: Proficient
-      - name: "Pre-training pipeline (data · curriculum · BPE)"
+      - name: "Pre-training (data, curriculum, BPE)"
         level: Proficient
       - name: "Fine-tuning (SFT)"
         level: Proficient
-      - name: "Mixed-precision training (BF16/FP8)"
+      - name: "Mixed precision (BF16, FP8)"
         level: Intermediate
-      - name: "Inference & deployment (HF)"
+      - name: "Inference & deployment (Hugging Face, vLLM)"
         level: Intermediate
   - category: "Numerical & Optimization"
     hide_in: [classic]
@@ -245,16 +272,19 @@ skills:
     items:
       - Python
       - PyTorch
-      - HuggingFace
+      - Hugging Face
+      - vLLM
       - Transformer Engine
-      - Flash Attention
-      - FP8 / BF16
       - JAX/Flax
       - NumPy
       - scikit-learn
+      - FastAPI
+      - React
       - Julia
       - SQL
       - Git
+      - CI/CD
+      - Podman
       - Linux
       - HPC
 

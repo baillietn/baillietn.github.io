@@ -7,7 +7,7 @@
         {# The portfolio comes first on this line. #}
         {% set links = (cv.identity.links | selectattr('id', 'equalto', 'portfolio') | list) + (cv.identity.links | rejectattr('id', 'equalto', 'portfolio') | list) %}
         <p>{% for link in links %}<a href="{{ link.url }}">{{ link.url | bare_url }}</a>{% if not loop.last %} | {% endif %}{% endfor %}</p>
-        <p class="seeking">{{ ([cv.availability.seeking] + cv.availability.details) | join(' · ') }}</p>
+        <p class="seeking">{{ ([cv.availability.seeking] + cv.availability.details) | join(' | ') }}</p>
     </header>
 
     {% for section in cv.sections %}
@@ -21,13 +21,13 @@
             {% for entry in section.entries %}
             <div class="c-entry">
                 {% if section.style == 'projects' %}
-                <div class="row"><strong>{{ entry.title }}</strong></div>
+                <div class="row"><strong>{{ entry.title }}</strong>{% if entry.start %}<span>{{ dates(entry.start, entry.end, entry.expected) }}</span>{% endif %}</div>
                 {% if entry.links %}
                 {# Links written out in full: readable on paper, and still clickable. #}
                 <div>{% for link in entry.links %}<a href="{{ link.url }}">{{ link.display }}</a>{% if not loop.last %} | {% endif %}{% endfor %}</div>
                 {% endif %}
                 {% if entry.tech %}
-                <div class="italic">{{ entry.tech | join(', ') }}</div>
+                <div class="stack"><em>Stack:</em> {{ entry.tech | join(', ') }}</div>
                 {% endif %}
                 {% if entry.metrics %}
                 <div>{% for metric in entry.metrics %}<span class="nobreak">{{ metric }}</span>{% if not loop.last %} | {% endif %}{% endfor %}</div>
@@ -36,10 +36,15 @@
                 <p class="justify">{{ entry.description | plain }}</p>
                 {% endif %}
                 {% else %}
-                <div class="row"><strong>{{ entry.school or entry.title }}</strong>{% if entry.start %}<span>{{ dates(entry.start, entry.end, entry.expected) }}</span>{% endif %}</div>
-                {% set subtitle = entry.degree or ([entry.organization, entry.tech | join(', ') if entry.tech else ''] | select | join(' · ')) %}
+                <div class="row"><strong>{{ entry.school or entry.classic_title or entry.title }}</strong>{% if entry.start %}<span>{{ dates(entry.start, entry.end, entry.expected) }}</span>{% endif %}</div>
+                {# The employer line holds the employer only, so that an ATS fills its "Company" field
+                   correctly; the stack gets its own line. #}
+                {% set subtitle = entry.degree or entry.classic_organization or entry.organization %}
                 {% if subtitle or place(entry) %}
                 <div class="row italic"><span class="subtitle">{{ subtitle }}</span>{% if place(entry) %}<span>{{ place(entry) }}</span>{% endif %}</div>
+                {% endif %}
+                {% if entry.tech and not entry.degree %}
+                <div class="stack"><em>Stack:</em> {{ entry.tech | join(', ') }}</div>
                 {% endif %}
                 {% if entry.description %}
                 <p>{{ entry.description | plain }}</p>

@@ -279,7 +279,7 @@ body {
     padding: 21px 18px 18px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
     min-width: 0;
 }
 
@@ -326,6 +326,16 @@ body {
     line-height: 1.35;
 }
 
+/* Hyphenated words stay on one line, so that text extractors read them whole. */
+.cv-container .nobreak {
+    white-space: nowrap;
+}
+
+.cv-facts {
+    font-size: 10px;
+    color: var(--cv-muted);
+}
+
 .cv-pill .dot {
     width: 6px;
     height: 6px;
@@ -353,7 +363,7 @@ body {
 }
 
 .cv-profile {
-    font-size: 10.8px;
+    font-size: 11.5px;
     line-height: 1.5;
     color: var(--cv-body);
     text-wrap: pretty;
@@ -410,7 +420,7 @@ body {
 }
 
 .entry-desc {
-    font-size: 10.5px;
+    font-size: 11.5px;
     color: var(--cv-body);
 }
 
@@ -421,7 +431,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font-size: 10.5px;
+    font-size: 11.5px;
     line-height: 1.42;
     color: var(--cv-body);
 }
@@ -489,7 +499,7 @@ body {
 }
 
 .project-desc {
-    font-size: 10.3px;
+    font-size: 11.2px;
     line-height: 1.4;
     color: var(--cv-body);
 }
@@ -656,6 +666,21 @@ body {
     height: 1056px;
 }
 
+/* Un-pin the floating buttons so they stack above the CV instead of overlapping it: below
+   1280px, the 816px Letter sheet and the two ~220px button groups no longer fit side by side. */
+@media screen and (max-width: 1279px) {
+    .btn-container,
+    .btn-container-right {
+        position: static;
+        justify-content: center;
+    }
+
+    .btn-container-right {
+        margin: 0.5rem 0 0.7rem;
+        max-width: none;
+    }
+}
+
 @media screen and (max-width: 820px) {
     body {
         padding: 0.6rem;
@@ -674,19 +699,6 @@ body {
         height: auto;
     }
 
-    /* Un-pin the floating buttons so they stack above the CV
-       instead of overlapping the content on narrow screens. */
-    .btn-container,
-    .btn-container-right {
-        position: static;
-        justify-content: center;
-    }
-
-    .btn-container-right {
-        margin: 0.5rem 0 0.7rem;
-        max-width: none;
-    }
-
     /* Let the project title and link URLs wrap instead of forcing
        the layout wider than a phone screen. */
     .featured-head {
@@ -696,6 +708,72 @@ body {
     .featured-links {
         align-items: flex-start;
         word-break: break-word;
+    }
+}
+
+/* On a phone the A4 print sizes (9-11px) are too small: name and headline first, then
+   screen-sized text. Screen only and below 640px, so neither the PDFs nor the share image
+   (a screenshot at 794px) change. */
+@media screen and (max-width: 640px) {
+    .main-content {
+        order: -1;
+    }
+
+    .cv-header h1 {
+        font-size: 30px;
+    }
+
+    .cv-role {
+        font-size: 16px;
+    }
+
+    .cv-pill {
+        font-size: 13px;
+        border-radius: 10px;
+    }
+
+    .cv-facts {
+        font-size: 14px;
+    }
+
+    .cv-section h2,
+    .side-section h2 {
+        font-size: 12.5px;
+    }
+
+    .cv-profile,
+    .entries,
+    .entry ul,
+    .entry-desc,
+    .project-desc {
+        font-size: 15px;
+    }
+
+    .entry-head strong,
+    .featured-head strong {
+        font-size: 16px;
+    }
+
+    .entry-sub,
+    .contact-list,
+    .lang-list,
+    .skill-rows {
+        font-size: 14px;
+    }
+
+    .entry-date,
+    .tech,
+    .metrics,
+    .featured-links,
+    .skill-group,
+    .skill-level,
+    .tool-chips,
+    .side-pill {
+        font-size: 12.5px;
+    }
+
+    .view-option {
+        min-height: 44px;
     }
 }
 
