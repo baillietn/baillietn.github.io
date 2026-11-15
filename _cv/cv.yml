@@ -43,9 +43,9 @@
 
 meta:
   title: "Nicolas Bailliet — CV | LLM Engineering & Data Science"
-  description: "Nicolas Bailliet — CV. LLM Engineering & Data Science. HilbertLM (LLMs from scratch), Data Scientist intern at the DataLab of the Présidence de la République Française, ENSEEIHT."
+  description: "Nicolas Bailliet — CV. LLM Engineering & Data Science. HilbertLM (LLMs from scratch), Data Scientist intern at the DIEN of the Présidence de la République Française, ENSEEIHT."
   og_title: "Nicolas Bailliet — CV | LLM Engineering & Data Science"
-  og_description: "LLM Engineering & Data Science · HilbertLM · DataLab, Présidence de la République Française · ENSEEIHT — view the full CV."
+  og_description: "LLM Engineering & Data Science · HilbertLM · DIEN, Présidence de la République Française · ENSEEIHT — view the full CV."
   og_image: https://baillietn.github.io/figures/og-cv.jpg
   url: https://baillietn.github.io/cv/
 
@@ -91,8 +91,7 @@ sections:
     text: >-
       Engineering student (MSc equivalent) in Computer Science at ENSEEIHT (INP
       Toulouse), with a background in mathematics and numerical optimization,
-      currently working as a **Data Scientist intern** at
-      the DataLab of the Présidence de la République Française (French Presidency) during a
+      currently working as a **Data Scientist intern** at the **Présidence de la République Française** (French Presidency) during a
       gap year. Built **HilbertLM**, two language models trained from scratch **on a
       single desktop GPU**: custom tokenizer, pre-training on 20B tokens,
       fine-tuning and a live chatbot.
@@ -100,8 +99,8 @@ sections:
       evaluating and serving language models.
     # Shorter text for the Classic versions, where the summary must stay within 3 lines.
     classic_text: >-
-      ENSEEIHT (INP Toulouse) engineering student (MSc equivalent), currently working
-      as a Data Scientist intern at the Présidence de la République Française. Built
+      Engineering student (MSc equivalent) at ENSEEIHT (INP Toulouse), 
+      currently working as a Data Scientist intern at the Présidence de la République Française. Built
       HilbertLM, two language models trained from scratch on one GPU: tokenizer,
       20B tokens, SFT, live chatbot. Seeking an LLM engineering internship.
 
@@ -110,8 +109,8 @@ sections:
     entries:
       - title: "Data Scientist Intern · Présidence de la République Française"
         classic_title: "Data Scientist Intern"
-        organization: DataLab
-        classic_organization: "Présidence de la République Française (French Presidency), DataLab"
+        organization: DIEN (Département de l'Innovation et de l'Environment Numérique)
+        classic_organization: "Présidence de la République Française (French Presidency)"
         location: Paris
         country: France
         start: "2026-09"
