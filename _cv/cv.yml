@@ -72,7 +72,7 @@ identity:
 
 availability:
   badge: "Open to internship · mid-March 2027"
-  seeking: "Seeking a 6-month end-of-studies internship in LLM engineering outside France from mid-March 2027"
+  seeking: "Seeking a 4-month end-of-studies internship in LLM engineering outside France from mid-March 2027"
   # Under `seeking` on the Design CV (joined with " · "), after it on the Classic ones (" | ").
   details:
     - text: Flexible start
@@ -89,8 +89,9 @@ sections:
   - title: Professional Profile
     classic_title: Summary
     text: >-
-      Engineering student (MSc equivalent) in Computer Science at ENSEEIHT, with a background in
-      mathematics and numerical optimization, now a **Data Scientist intern** at
+      Engineering student (MSc equivalent) in Computer Science at ENSEEIHT (INP
+      Toulouse), with a background in mathematics and numerical optimization,
+      currently working as a **Data Scientist intern** at
       the DataLab of the Présidence de la République Française (French Presidency) during a
       gap year. Built **HilbertLM**, two language models trained from scratch **on a
       single desktop GPU**: custom tokenizer, pre-training on 20B tokens,
@@ -99,11 +100,10 @@ sections:
       evaluating and serving language models.
     # Shorter text for the Classic versions, where the summary must stay within 3 lines.
     classic_text: >-
-      ENSEEIHT engineering student (MSc equivalent), Data Scientist intern at the Présidence de la
-      République Française (gap year). Built HilbertLM, two
-      language models trained from scratch on one desktop GPU: tokenizer,
-      pre-training on 20B tokens, fine-tuning, live chatbot. Looking for an LLM
-      engineering internship.
+      ENSEEIHT (INP Toulouse) engineering student (MSc equivalent), currently working
+      as a Data Scientist intern at the Présidence de la République Française. Built
+      HilbertLM, two language models trained from scratch on one GPU: tokenizer,
+      20B tokens, SFT, live chatbot. Seeking an LLM engineering internship.
 
   - title: Professional Experience
     classic_title: Experience
@@ -119,12 +119,12 @@ sections:
         tech: [vLLM, FastAPI, React, Podman, CI/CD]
         bullets:
           - >-
-            Work on three AI projects: a multimodal conversational agent, image
-            generation and analysis, and the evolution of an open-source
-            speech-to-text tool.
+            Work on various AI projects, including a multimodal conversational
+            agent, image generation and analysis, and the evolution of an
+            open-source speech-to-text tool.
           - >-
-            Build web applications combining AI and data for the Présidence's four
-            directorates, in close contact with their users: agile method, short
+            Build web applications combining AI and data for the Présidence, in
+            close contact with its users: agile method, short
             sprints, and continuous improvement driven by user feedback.
           - text: >-
               Design evaluations of our applications: decide what to measure and
