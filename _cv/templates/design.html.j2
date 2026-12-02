@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Generated from _cv/cv.yml by ./generate-cv.sh. Do not edit by hand: edit the content or _cv/templates/. -->
+<!-- Generated from _cv/design.yml and _cv/classic.yml by ./generate-cv.sh. Do not edit by hand: edit the content or _cv/templates/. -->
 <html lang="en">
 {% from 'flags.html.j2' import flag %}
 {% set levels = {'Advanced': 'sl-adv', 'Proficient': 'sl-prof', 'Intermediate': 'sl-int'} %}
@@ -143,7 +143,7 @@
                 </div>
             </header>
 
-            {# Every section of cv.yml, in order: a paragraph, dated entries, or project cards. #}
+            {# Every section of design.yml, in order: a paragraph, dated entries, or project cards. #}
             {% for section in cv.sections %}
             <section class="cv-section">
                 <h2>{{ section.title }}</h2>
@@ -204,7 +204,8 @@
                             <span class="entry-date">{{ dates(entry.start, entry.end, entry.expected) }}</span>
                             {% endif %}
                         </div>
-                        {% if entry.organization %}
+                        {# An education entry already names its city in its title. #}
+                        {% if entry.organization or (entry.location and not entry.degree) %}
                         <span class="entry-sub">{{ [entry.organization, entry.location] | select | join(' · ') }}</span>
                         {% endif %}
                         {% if entry.tech %}

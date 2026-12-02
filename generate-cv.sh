@@ -1,5 +1,5 @@
 #!/bin/bash
-# Regenerates every version of the CV from _cv/cv.yml.
+# Regenerates every version of the CV from _cv/design.yml and _cv/classic.yml.
 
 set -e
 cd "$(dirname "$0")"
@@ -21,7 +21,7 @@ else
     echo "Dependencies already installed"
 fi
 
-echo "Generating the CV from _cv/cv.yml..."
+echo "Generating the CV from _cv/design.yml and _cv/classic.yml..."
 .venv/bin/python _cv/generate.py
 
 echo ""

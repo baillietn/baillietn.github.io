@@ -123,6 +123,12 @@
     flex: none;
 }
 
+/* '~' taken from a standard serif, whose tilde sits mid-line: CMU Serif draws it as the raised
+   TeX accent (see lower_tildes in generate.py). Same baseline, so the text order is kept. */
+.classic-cv .tilde {
+    font-family: 'Liberation Serif', 'Times New Roman', 'Noto Serif', serif;
+}
+
 .classic-cv .stack em {
     font-style: italic;
 }

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Generate every version of the CV from _cv/cv.yml. Run it through ./generate-cv.sh
+"""Generate every version of the CV. Run it through ./generate-cv.sh
+
+Sources (edit these):
+  _cv/design.yml    the Design CV: the CV page and its A4 PDF
+  _cv/classic.yml   the Classic CV: one text, printed in A4 and in US Letter
 
 Published (commit them):
   cv/index.html                               the CV page: the designed CV, and a preview of
@@ -9,13 +13,12 @@ Published (commit them):
   cv/cv-nicolas-bailliet-classic-letter.pdf   Classic CV, US Letter
   figures/og-cv.jpg                           the share image (loads its fonts from Google Fonts)
 
-Every PDF must fit on one page. After generating, the outputs are checked: the summary
-reads back word for word from each PDF, and words the site must not use are absent.
-
-In cv.yml, `hide_in: [classic]` on an entry, a bullet, a skill, a section or an availability
-detail leaves it out of both Classic versions; a version name targets one version only.
+Every PDF must fit on one page. The Classic text is written for A4, which must fit as is; the
+US Letter page is shorter, so the same text is scaled down there, step by step, until it fits
+(LETTER_MIN_FIT at most). After generating, the outputs are checked: the summary reads back
+word for word from each PDF, words the site must not use are absent, and the contact details
+and languages are the same in both sources.
 """
-import copy
 import re
 import subprocess
 import sys
@@ -30,14 +33,17 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 LOCAL = HERE / "local"  # git-ignored: intermediate files
 
-VERSIONS = ("design-a4", "classic-a4", "classic-letter")
-GROUPS = {"design": ("design-a4",), "classic": ("classic-a4", "classic-letter")}
+SOURCES = {"design": HERE / "design.yml", "classic": HERE / "classic.yml"}
 PDFS = {
     "design-a4": ROOT / "cv" / "cv-nicolas-bailliet.pdf",
     "classic-a4": ROOT / "cv" / "cv-nicolas-bailliet-classic-a4.pdf",
     "classic-letter": ROOT / "cv" / "cv-nicolas-bailliet-classic-letter.pdf",
 }
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+# How far the US Letter Classic CV may be scaled down to fit its page, and by which steps.
+LETTER_MIN_FIT = 0.90
+FIT_STEP = 0.01
 
 # Words the published site must not contain: the sober CV is called Classic, and "abroad" is
 # relative to the reader's country (the search is written "outside France" instead).
@@ -57,32 +63,11 @@ OG_THUMBNAIL_STYLES = """
 
 # ── Content ──
 
-def select(cv, version):
-    """The content as one version sees it: list items whose `hide_in` names the version, or a
-    group it belongs to, are dropped."""
-    names = set(VERSIONS) | set(GROUPS)
-    hidden_for = {version} | {group for group, members in GROUPS.items() if version in members}
-
-    def walk(node, where):
-        if isinstance(node, dict):
-            return {key: walk(value, f"{where}.{key}") for key, value in node.items() if key != "hide_in"}
-        if isinstance(node, list):
-            kept = []
-            for index, item in enumerate(node):
-                hidden = item.get("hide_in", []) if isinstance(item, dict) else []
-                unknown = set(hidden) - names
-                if unknown:
-                    sys.exit(f"cv.yml {where}[{index}]: hide_in names unknown version(s) {', '.join(sorted(unknown))}; "
-                             f"use {', '.join(sorted(names))}")
-                if hidden_for & set(hidden):
-                    continue
-                item = walk(item, f"{where}[{index}]")
-                # An item written as {text, hide_in} is a plain string once hide_in is resolved.
-                kept.append(item["text"] if isinstance(item, dict) and set(item) == {"text"} else item)
-            return kept
-        return node
-
-    return walk(copy.deepcopy(cv), "cv")
+def load(name):
+    path = SOURCES[name]
+    if not path.exists():
+        sys.exit(f"Error: {path.relative_to(ROOT)} is missing.")
+    return yaml.safe_load(path.read_text())
 
 
 # ── Template helpers ──
@@ -151,6 +136,15 @@ def keep_hyphenated_words_whole(html):
     return "".join(parts)
 
 
+def lower_tildes(html):
+    """In CMU Serif, '~' is the raised TeX accent ('˜70 h'), and the font has no centred tilde
+    (U+223C): wrap it so that the Classic CSS draws it from another serif, where it sits
+    mid-line. The extracted text keeps '~'."""
+    parts = re.split(r"(<[^>]+>)", html)  # tags at odd indexes, text at even ones
+    parts[::2] = [text.replace("~", '<span class="tilde">~</span>') for text in parts[::2]]
+    return "".join(parts)
+
+
 # ── Output ──
 
 def write(path, text):
@@ -177,8 +171,8 @@ DESIGN_OVERFLOW = """
 """
 
 
-def print_pdf(browser, html_path, pdf_path, fixed_page=False, fonts=()):
-    """Print a page to a one-page PDF; paper size and margins come from the page's own CSS.
+def render_pdf(browser, html_path, fixed_page=False, fonts=()):
+    """Print a page to PDF bytes; paper size and margins come from the page's own CSS.
 
     `fonts` lists CSS font shorthands that must be loaded, so that a font that failed
     to download (Google Fonts needs the network) stops the build instead of being replaced.
@@ -198,19 +192,23 @@ def print_pdf(browser, html_path, pdf_path, fixed_page=False, fonts=()):
         overflow = page.evaluate(DESIGN_OVERFLOW)
         if overflow > 0.5:
             sys.exit(f"\nError: the designed CV does not fit on its A4 page: its content is {overflow:.0f} px "
-                     f"(about {overflow / 14:.0f} lines) too long.\nShorten the content, or hide something from "
-                     f"this version with `hide_in: [design]` in _cv/cv.yml.")
+                     f"(about {overflow / 14:.0f} lines) too long.\nShorten _cv/design.yml.")
     data = page.pdf(prefer_css_page_size=True, print_background=True, tagged=True)
     context.close()
+    return data
+
+
+def save_pdf(data, pdf_path, source):
+    """Write a one-page PDF, or stop and say which source to shorten."""
+    pages = page_count(data)
+    if pages > 1:
+        sys.exit(f"\nError: {pdf_path.relative_to(ROOT)} would be {pages} pages long, the limit is 1.\n"
+                 f"Shorten {source.relative_to(ROOT)}.")
     # Chromium stamps the time into every PDF: keep the existing file when nothing else
     # changed, so that regenerating does not make git see a new PDF each time.
     if not pdf_path.exists() or without_dates(pdf_path.read_bytes()) != without_dates(data):
         pdf_path.parent.mkdir(parents=True, exist_ok=True)
         pdf_path.write_bytes(data)
-    pages = page_count(data)
-    if pages > 1:
-        sys.exit(f"\nError: {pdf_path.relative_to(ROOT)} is {pages} pages long, the limit is 1.\n"
-                 f"Shorten the content, or hide something from this version with `hide_in` in _cv/cv.yml.")
     return pdf_path
 
 
@@ -260,11 +258,28 @@ def published_files():
     return sorted(p for p in paths if p.exists() and p.suffix in {".html", ".css", ".js", ".md", ".txt", ".pdf"})
 
 
-def check_outputs(cv):
+def contact_differences(design, classic):
+    """Contact details and languages that differ between the two sources: the same facts are
+    written twice, so a change made in one file only is caught here."""
+    differences = []
+    for key in ("name", "phone", "email", "location"):
+        if design["identity"].get(key) != classic["identity"].get(key):
+            differences.append(f"identity.{key}")
+    if [link["url"] for link in design["identity"]["links"]] != [link["url"] for link in classic["identity"]["links"]]:
+        differences.append("identity.links")
+    if design["languages"] != classic["languages"]:
+        differences.append("languages")
+    return differences
+
+
+def check_outputs(design, classic):
     failures = []
-    first = next(section for section in cv["sections"] if section.get("text"))
+    differences = contact_differences(design, classic)
+    if differences:
+        failures.append(f"design.yml and classic.yml differ on: {', '.join(differences)}")
     for version, pdf in PDFS.items():
-        summary = plain(first.get("classic_text", first["text"]) if version.startswith("classic") else first["text"])
+        source = classic if version.startswith("classic") else design
+        summary = plain(next(section for section in source["sections"] if section.get("text"))["text"])
         words = set(pdf_text(pdf).split())
         missing = [word for word in summary.split() if word not in words]
         if missing:
@@ -278,45 +293,59 @@ def check_outputs(cv):
     if failures:
         sys.exit("\nError: the outputs failed their checks:\n  " + "\n  ".join(failures))
     print(f"  checks: summary readable from the {len(PDFS)} PDFs; "
-          f"{', '.join(FORBIDDEN)} absent from {len(published_files())} published files")
+          f"{', '.join(FORBIDDEN)} absent from {len(published_files())} published files; "
+          f"contact details and languages identical in both sources")
 
 
 def main():
-    cv = yaml.safe_load((HERE / "cv.yml").read_text())
+    design, classic = load("design"), load("classic")
     env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=True,
                       trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
     env.filters.update(inline=inline, plain=plain, bare_url=bare_url)
 
-    def classic_body(version):
-        return Markup(keep_hyphenated_words_whole(
-            env.get_template("classic_body.html.j2").render(cv=select(cv, version), dates=classic_dates)))
+    def classic_body(fit=1.0):
+        return Markup(lower_tildes(keep_hyphenated_words_whole(
+            env.get_template("classic_body.html.j2").render(cv=classic, dates=classic_dates, fit=fit))))
 
-    def classic_page(version, paper):
-        return write(LOCAL / f"{version}.html", env.get_template("classic.html.j2").render(
-            cv=cv, paper=paper, body=classic_body(version), font_dir=(ROOT / "cv" / "fonts").as_uri()))
+    def classic_page(name, paper, fit=1.0):
+        return write(LOCAL / f"{name}.html", env.get_template("classic.html.j2").render(
+            cv=classic, paper=paper, body=classic_body(fit), font_dir=(ROOT / "cv" / "fonts").as_uri()))
 
-    # The CV page shows the designed CV and embeds both Classic versions as previews:
-    # each preview is exactly the HTML printed into its PDF.
-    page = write(ROOT / "cv" / "index.html", env.get_template("design.html.j2").render(
-        cv=select(cv, "design-a4"), dates=design_dates, font_dir="fonts",
-        classic_a4=classic_body("classic-a4"), classic_letter=classic_body("classic-letter"),
-        pdfs={version: pdf.name for version, pdf in PDFS.items()}))
-    classic_a4, classic_letter = classic_page("classic-a4", "A4"), classic_page("classic-letter", "Letter")
-
-    outputs = [page]
+    cmu = ("400 14px 'CMU Serif'", "700 14px 'CMU Serif'", "italic 400 14px 'CMU Serif'")
+    outputs = []
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        outputs.append(print_pdf(browser, page, PDFS["design-a4"], fixed_page=True,
-                                 fonts=("800 26px 'Schibsted Grotesk'", "500 10px 'IBM Plex Mono'")))
-        cmu = ("400 14px 'CMU Serif'", "700 14px 'CMU Serif'", "italic 400 14px 'CMU Serif'")
-        outputs.append(print_pdf(browser, classic_a4, PDFS["classic-a4"], fonts=cmu))
-        outputs.append(print_pdf(browser, classic_letter, PDFS["classic-letter"], fonts=cmu))
+
+        # Classic A4: the page the Classic text is written for. It must fit as is.
+        a4 = render_pdf(browser, classic_page("classic-a4", "A4"), fonts=cmu)
+        outputs.append(save_pdf(a4, PDFS["classic-a4"], SOURCES["classic"]))
+
+        # Classic US Letter: the same text on a shorter page, scaled down until it fits.
+        fit = 1.0
+        letter = render_pdf(browser, classic_page("classic-letter", "Letter", fit), fonts=cmu)
+        while page_count(letter) > 1 and fit - FIT_STEP >= LETTER_MIN_FIT - 1e-9:
+            fit = round(fit - FIT_STEP, 2)
+            letter = render_pdf(browser, classic_page("classic-letter", "Letter", fit), fonts=cmu)
+        outputs.append(save_pdf(letter, PDFS["classic-letter"], SOURCES["classic"]))
+
+        # The CV page shows the designed CV and embeds both Classic versions as previews:
+        # each preview is exactly the HTML printed into its PDF.
+        page = write(ROOT / "cv" / "index.html", env.get_template("design.html.j2").render(
+            cv=design, dates=design_dates, font_dir="fonts",
+            classic_a4=classic_body(), classic_letter=classic_body(fit),
+            pdfs={version: pdf.name for version, pdf in PDFS.items()}))
+        outputs.insert(0, page)
+        outputs.append(save_pdf(render_pdf(browser, page, fixed_page=True,
+                                           fonts=("800 26px 'Schibsted Grotesk'", "500 10px 'IBM Plex Mono'")),
+                                PDFS["design-a4"], SOURCES["design"]))
         outputs.append(make_share_image(browser, env, page, ROOT / "figures" / "og-cv.jpg"))
         browser.close()
 
     for path in outputs:
         print(f"  -> {path.relative_to(ROOT)}")
-    check_outputs(cv)
+    if fit < 1:
+        print(f"  US Letter: Classic text scaled to {fit:.0%} to fit the page")
+    check_outputs(design, classic)
 
 
 if __name__ == "__main__":

@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<!-- Generated from _cv/cv.yml by ./generate-cv.sh. Do not edit by hand: edit the content or _cv/templates/. -->
+<!-- Generated from _cv/design.yml and _cv/classic.yml by ./generate-cv.sh. Do not edit by hand: edit the content or _cv/templates/. -->
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nicolas Bailliet — CV | LLM Engineering &amp; Data Science</title>
-    <meta name="description" content="Nicolas Bailliet — CV. LLM Engineering &amp; Data Science. HilbertLM (LLMs from scratch), Data Scientist intern at the DIEN of the Présidence de la République Française, ENSEEIHT.">
+    <meta name="description" content="Nicolas Bailliet — CV. LLM Engineering &amp; Data Science. HilbertLM (LLMs from scratch), Data Scientist intern at the French Presidency, ENSEEIHT.">
     <meta property="og:title" content="Nicolas Bailliet — CV | LLM Engineering &amp; Data Science">
-    <meta property="og:description" content="LLM Engineering &amp; Data Science · HilbertLM · DIEN, Présidence de la République Française · ENSEEIHT — view the full CV.">
+    <meta property="og:description" content="LLM Engineering &amp; Data Science · HilbertLM · French Presidency · ENSEEIHT — view the full CV.">
     <meta property="og:image" content="https://baillietn.github.io/figures/og-cv.jpg">
     <meta property="og:url" content="https://baillietn.github.io/cv/">
     <meta property="og:type" content="website">
@@ -143,6 +143,12 @@
 
         .classic-cv .row > span {
             flex: none;
+        }
+
+        /* '~' taken from a standard serif, whose tilde sits mid-line: CMU Serif draws it as the raised
+           TeX accent (see lower_tildes in generate.py). Same baseline, so the text order is kept. */
+        .classic-cv .tilde {
+            font-family: 'Liberation Serif', 'Times New Roman', 'Noto Serif', serif;
         }
 
         .classic-cv .stack em {
@@ -318,7 +324,7 @@
 
             <section class="cv-section">
                 <h2>Professional Profile</h2>
-                <p class="cv-profile">Engineering student (MSc equivalent) in Computer Science at ENSEEIHT (INP Toulouse), with a background in mathematics and numerical optimization, currently working as a <strong>Data Scientist intern</strong> at the <strong>Présidence de la République Française</strong> (French Presidency) during a gap year. Built <strong>HilbertLM</strong>, two language models trained from scratch <strong>on a single desktop GPU</strong>: custom tokenizer, <span class="nobreak">pre-training</span> on 20B tokens, <span class="nobreak">fine-tuning</span> and a live chatbot. Looking for an <strong>LLM engineering</strong> internship outside France: training, evaluating and serving language models.</p>
+                <p class="cv-profile">Engineering student (MSc) in Computer Science at ENSEEIHT (INP Toulouse), with a background in mathematics and numerical optimization, currently working as a <strong>Data Scientist intern</strong> at the <strong>French Presidency</strong> (Présidence de la République Française) during a gap year. Looking for an <strong>LLM engineering</strong> internship outside France: training, evaluating and serving language models.</p>
 
             </section>
             <section class="cv-section">
@@ -327,15 +333,16 @@
                 <div class="entries">
                     <div class="entry has-bullets">
                         <div class="entry-head">
-                            <strong>Data Scientist Intern · Présidence de la République Française</strong>
+                            <strong>Data Scientist Intern · French Presidency</strong>
                             <span class="entry-date">Sep 2026–Feb 2027</span>
                         </div>
-                        <span class="entry-sub">DIEN (Département de l&#39;Innovation et de l&#39;Environment Numérique) · Paris</span>
-                        <span class="tech">vLLM · FastAPI · React · Podman · CI/CD</span>
+                        <span class="entry-sub">Présidence de la République Française · Paris</span>
+                        <span class="tech">vLLM · FastAPI · React · Podman · CI/CD · GitLab</span>
                         <ul>
-                            <li>Work on various AI projects, including a multimodal conversational agent, image generation and analysis, and the evolution of an <span class="nobreak">open-source</span> <span class="nobreak">speech-to-text</span> tool.</li>
+                            <li>Fully implemented features on various AI projects, including a multimodal conversational agent, image generation and analysis, and the evolution of an <span class="nobreak">open-source</span> <span class="nobreak">speech-to-text</span> tool.</li>
                             <li>Build web applications combining AI and data for the Présidence, in close contact with its users: agile method, short sprints, and continuous improvement driven by user feedback.</li>
-                            <li>Design evaluations of our applications: decide what to measure and why, pick a baseline and metrics, then report results and their limits.</li>
+                            <li>Ship them on a sovereign <span class="nobreak">on-premise</span> AI stack under strict security requirements.</li>
+                            <li>Design evaluations of our applications, including a full infrastructure audit: decide what to measure and why, pick a baseline and metrics, then report results and their limits.</li>
                         </ul>
                     </div>
                     <div class="entry has-bullets">
@@ -343,7 +350,7 @@
                             <strong>Research Engineer Intern — Optimal Control &amp; Scientific Computing</strong>
                             <span class="entry-date">Jun–Aug 2025</span>
                         </div>
-                        <span class="entry-sub">IRIT / ENSEEIHT · Toulouse</span>
+                        <span class="entry-sub">IRIT (Toulouse Institute for Research in Computer Science) / ENSEEIHT · Toulouse</span>
                         <span class="tech">Julia · JuMP</span>
                         <ul>
                             <li>Contributed to <span class="nobreak">control-toolbox</span>, an <span class="nobreak">open-source</span> Julia ecosystem for optimal control: bug fixing and numerical validation.</li>
@@ -366,11 +373,11 @@
                     </div>
                     <div class="metrics">
                         <span>20B tokens</span>
-                        <span>about 70 h and 79K tok/s on one RTX 5080 (135M)</span>
+                        <span>~70 h and 79K tok/s on one RTX 5080 (135M)</span>
                         <span>4 models on Hugging Face</span>
                     </div>
-                    <span class="tech">Python · PyTorch · Transformer Engine · PyTorch SDPA · FP8 · Hugging Face · BPE</span>
-                    <p class="project-desc">Two <span class="nobreak">decoder-only</span> transformers trained from scratch, <span class="nobreak">Llama-style</span> architecture modeled on <span class="nobreak">SmolLM-135M</span>: 30 layers, GQA (9Q/3KV heads), RoPE, SwiGLU, custom BPE tokenizer (49K vocab). <span class="nobreak">4-stage</span> curriculum <span class="nobreak">pre-training</span> on 20B tokens (<span class="nobreak">FineWeb-Edu</span>, <span class="nobreak">Python-Edu</span>, FineMath, <span class="nobreak">Cosmopedia-v2</span>); 163M variant trained in FP8 with Transformer Engine, embeddings untied as tying was unstable in FP8. Recovered from a divergence when math data entered, by restarting from an earlier checkpoint with half the learning rate. SFT on 100M tokens (75% SmolTalk); Chat model served as a streaming chatbot from a Docker Hugging Face Space.</p>
+                    <span class="tech">PyTorch · Transformer Engine · FP8 · GQA · RoPE · SwiGLU · BPE tokenizer · Hugging Face</span>
+                    <p class="project-desc"><span class="nobreak">Pre-trained</span> two <span class="nobreak">Llama-style</span> language models from scratch on a <span class="nobreak">4-stage</span>, <span class="nobreak">20B-token</span> curriculum. Trained the 163M variant in FP8 and fixed a divergence on math data by restarting at half the learning rate. <span class="nobreak">Fine-tuned</span> chat models with SFT (100M tokens) and served them as a streaming chatbot.</p>
                 </div>
                 <div class="other-projects">
                     <div class="project">
@@ -392,17 +399,17 @@
                 <div class="entries">
                     <div class="entry">
                         <div class="entry-head">
-                            <strong>Diplôme d’Ingénieur (MSc equivalent), Computer Science &amp; Engineering — ENSEEIHT (INP Toulouse)</strong>
+                            <strong>MSc in Computer Science &amp; Engineering — ENSEEIHT (INP Toulouse)</strong>
                             <span class="entry-date">2023–2027 (expected)</span>
                         </div>
                         <span class="entry-desc">Deep learning, machine learning, numerical methods, optimization, HPC, big data. Gap year 2026–27.</span>
                     </div>
                     <div class="entry">
                         <div class="entry-head">
-                            <strong>Classes Préparatoires (CPGE), Mathematics &amp; Physics — Lycée Chaptal, Paris</strong>
+                            <strong>Preparatory program for the French Grandes Écoles, Mathematics &amp; Physics — Lycée Chaptal, Paris</strong>
                             <span class="entry-date">2020–2023</span>
                         </div>
-                        <span class="entry-desc">Intensive undergraduate program preparing for the competitive entrance exams to engineering schools.</span>
+                        <span class="entry-desc">Intensive undergraduate program preparing for the highly competitive entrance exams to top French engineering schools.</span>
                     </div>
                 </div>
             </section>
@@ -422,24 +429,25 @@
 
                 <section>
                     <h2>Summary</h2>
-                    <p class="justify">Engineering student (MSc equivalent) at ENSEEIHT (INP Toulouse),  currently working as a Data Scientist intern at the Présidence de la République Française. Built HilbertLM, two language models trained from scratch on one GPU: tokenizer, 20B tokens, SFT, live chatbot. Seeking an LLM engineering internship.</p>
+                    <p class="justify">Engineering student (MSc) at ENSEEIHT (INP Toulouse), currently working as a Data Scientist intern at the French Presidency. Seeking an LLM engineering internship.</p>
                 </section>
                 <section>
                     <h2>Experience</h2>
                     <div class="c-entries">
                         <div class="c-entry">
                             <div class="row"><strong>Data Scientist Intern</strong><span>Sep 2026 – Feb 2027</span></div>
-                            <div class="row italic"><span class="subtitle">Présidence de la République Française (French Presidency)</span><span>Paris, France</span></div>
-                            <div class="stack"><em>Stack:</em> vLLM, FastAPI, React, Podman, CI/CD</div>
+                            <div class="row italic"><span class="subtitle">French Presidency (Présidence de la République Française)</span><span>Paris, France</span></div>
+                            <div class="stack"><em>Stack:</em> vLLM, FastAPI, React, Podman, CI/CD, GitLab</div>
                             <ul>
-                                <li>Work on various AI projects, including a multimodal conversational agent, image generation and analysis, and the evolution of an <span class="nobreak">open-source</span> <span class="nobreak">speech-to-text</span> tool.</li>
+                                <li>Fully implemented features on various AI projects, including a multimodal conversational agent, image generation and analysis, and the evolution of an <span class="nobreak">open-source</span> <span class="nobreak">speech-to-text</span> tool.</li>
                                 <li>Build web applications combining AI and data for the Présidence, in close contact with its users: agile method, short sprints, and continuous improvement driven by user feedback.</li>
-                                <li>Design evaluations of our applications: decide what to measure and why, pick a baseline and metrics, then report results and their limits.</li>
+                                <li>Ship them on a sovereign <span class="nobreak">on-premise</span> AI stack under strict security requirements.</li>
+                                <li>Design evaluations of our applications, including a full infrastructure audit: decide what to measure and why, pick a baseline and metrics, then report results and their limits.</li>
                             </ul>
                         </div>
                         <div class="c-entry">
                             <div class="row"><strong>Research Engineer Intern — Optimal Control &amp; Scientific Computing</strong><span>Jun 2025 – Aug 2025</span></div>
-                            <div class="row italic"><span class="subtitle">IRIT / ENSEEIHT</span><span>Toulouse, France</span></div>
+                            <div class="row italic"><span class="subtitle">IRIT (Toulouse Institute for Research in Computer Science) / ENSEEIHT</span><span>Toulouse, France</span></div>
                             <div class="stack"><em>Stack:</em> Julia, JuMP</div>
                             <ul>
                                 <li>Started and <span class="nobreak">co-developed</span> a test suite against JuMP over 15 problems (objective, initialization, L² error per component), merged into <span class="nobreak">control-toolbox</span>, surfacing solver failures and model mismatches.</li>
@@ -453,13 +461,12 @@
                         <div class="c-entry">
                             <div class="row"><strong>HilbertLM (135M &amp; 163M)</strong><span>Feb 2026 – Mar 2026</span></div>
                             <div><a href="https://baillietn.github.io/HilbertLM-Lab/">baillietn.github.io/<span class="nobreak">HilbertLM-Lab</span></a> | <a href="https://huggingface.co/collections/baillietn/hilbertlm">huggingface.co/collections/baillietn/hilbertlm</a></div>
-                            <div class="stack"><em>Stack:</em> Python, PyTorch, Transformer Engine, PyTorch SDPA, FP8, Hugging Face, BPE</div>
-                            <div><span class="nobreak">20B tokens</span> | <span class="nobreak">about 70 h and 79K tok/s on one RTX 5080 (135M)</span> | <span class="nobreak">4 models on Hugging Face</span></div>
+                            <div class="stack"><em>Stack:</em> PyTorch, Transformer Engine, FP8, GQA, RoPE, SwiGLU, BPE tokenizer, Hugging Face</div>
+                            <div><span class="nobreak">20B tokens</span> | <span class="nobreak"><span class="tilde">~</span>70 h and 79K tok/s on one RTX 5080 (135M)</span> | <span class="nobreak">4 models on Hugging Face</span></div>
                             <ul>
-                                <li>Built two <span class="nobreak">decoder-only</span> transformers from scratch, a <span class="nobreak">Llama-style</span> architecture modeled on <span class="nobreak">SmolLM-135M</span>: 30 layers, GQA (9Q/3KV heads), RoPE, SwiGLU; custom BPE tokenizer (49K vocab).</li>
-                                <li><span class="nobreak">Pre-trained</span> on 20B tokens with a <span class="nobreak">4-stage</span> curriculum (<span class="nobreak">FineWeb-Edu</span>, <span class="nobreak">Python-Edu</span>, FineMath, <span class="nobreak">Cosmopedia-v2</span>); trained the 163M variant in FP8, untying the embeddings that were unstable in FP8.</li>
-                                <li>Recovered from a divergence on math data: restarted from a checkpoint at half the learning rate.</li>
-                                <li><span class="nobreak">Fine-tuned</span> with SFT (100M tokens, 75% SmolTalk); served as a streaming chatbot from a Docker Space.</li>
+                                <li><span class="nobreak">Pre-trained</span> two <span class="nobreak">Llama-style</span> language models from scratch on a <span class="nobreak">4-stage</span>, <span class="nobreak">20B-token</span> curriculum.</li>
+                                <li>Trained the 163M variant in FP8; fixed a divergence on math data by restarting at half the learning rate.</li>
+                                <li><span class="nobreak">Fine-tuned</span> chat models with SFT (100M tokens) and served them as a streaming chatbot (Docker).</li>
                             </ul>
                         </div>
                     </div>
@@ -469,13 +476,13 @@
                     <div class="c-entries">
                         <div class="c-entry">
                             <div class="row"><strong>ENSEEIHT (INP Toulouse)</strong><span>Sep 2023 – Sep 2027 (expected)</span></div>
-                            <div class="row italic"><span class="subtitle">Diplôme d’Ingénieur (MSc equivalent), Computer Science &amp; Engineering</span><span>Toulouse, France</span></div>
+                            <div class="row italic"><span class="subtitle">MSc in Computer Science &amp; Engineering</span><span>Toulouse, France</span></div>
                             <p>Deep learning, machine learning, numerical methods, optimization, HPC, big data. Gap year 2026–27.</p>
                         </div>
                         <div class="c-entry">
                             <div class="row"><strong>Lycée Chaptal</strong><span>Sep 2020 – Jul 2023</span></div>
-                            <div class="row italic"><span class="subtitle">Classes Préparatoires (CPGE), Mathematics &amp; Physics</span><span>Paris, France</span></div>
-                            <p>Intensive undergraduate program preparing for the competitive entrance exams to engineering schools.</p>
+                            <div class="row italic"><span class="subtitle">Preparatory program for the French Grandes Écoles, Mathematics &amp; Physics</span><span>Paris, France</span></div>
+                            <p>Intensive undergraduate program preparing for the highly competitive entrance exams to top French engineering schools.</p>
                         </div>
                     </div>
                 </section>
@@ -494,34 +501,35 @@
     </div>
     <div class="classic-frame" data-paper="letter">
         <div class="classic-sheet">
-            <div class="classic-cv">
+            <div class="classic-cv" style="zoom: 0.97">
                 <header class="classic-header">
                     <h1>Nicolas Bailliet</h1>
                     <p>+33 6 51 75 16 99 | <a href="mailto:nicolas.bailliet@etu.toulouse-inp.fr">nicolas.bailliet@etu.<span class="nobreak">toulouse-inp</span>.fr</a> | Paris, France</p>
                     <p><a href="https://baillietn.github.io">baillietn.github.io</a> | <a href="https://github.com/baillietn">github.com/baillietn</a> | <a href="https://linkedin.com/in/nbailliet">linkedin.com/in/nbailliet</a> | <a href="https://huggingface.co/baillietn">huggingface.co/baillietn</a></p>
-                    <p class="seeking">Seeking a <span class="nobreak">4-month</span> <span class="nobreak">end-of-studies</span> internship in LLM engineering outside France from <span class="nobreak">mid-March</span> 2027 | Open to relocation</p>
+                    <p class="seeking">Seeking a <span class="nobreak">4-month</span> <span class="nobreak">end-of-studies</span> internship in LLM engineering outside France from <span class="nobreak">mid-March</span> 2027 | EU citizen | Open to relocation | Mandatory internship, school agreement</p>
                 </header>
 
                 <section>
                     <h2>Summary</h2>
-                    <p class="justify">Engineering student (MSc equivalent) at ENSEEIHT (INP Toulouse),  currently working as a Data Scientist intern at the Présidence de la République Française. Built HilbertLM, two language models trained from scratch on one GPU: tokenizer, 20B tokens, SFT, live chatbot. Seeking an LLM engineering internship.</p>
+                    <p class="justify">Engineering student (MSc) at ENSEEIHT (INP Toulouse), currently working as a Data Scientist intern at the French Presidency. Seeking an LLM engineering internship.</p>
                 </section>
                 <section>
                     <h2>Experience</h2>
                     <div class="c-entries">
                         <div class="c-entry">
                             <div class="row"><strong>Data Scientist Intern</strong><span>Sep 2026 – Feb 2027</span></div>
-                            <div class="row italic"><span class="subtitle">Présidence de la République Française (French Presidency)</span><span>Paris, France</span></div>
-                            <div class="stack"><em>Stack:</em> vLLM, FastAPI, React, Podman, CI/CD</div>
+                            <div class="row italic"><span class="subtitle">French Presidency (Présidence de la République Française)</span><span>Paris, France</span></div>
+                            <div class="stack"><em>Stack:</em> vLLM, FastAPI, React, Podman, CI/CD, GitLab</div>
                             <ul>
-                                <li>Work on various AI projects, including a multimodal conversational agent, image generation and analysis, and the evolution of an <span class="nobreak">open-source</span> <span class="nobreak">speech-to-text</span> tool.</li>
+                                <li>Fully implemented features on various AI projects, including a multimodal conversational agent, image generation and analysis, and the evolution of an <span class="nobreak">open-source</span> <span class="nobreak">speech-to-text</span> tool.</li>
                                 <li>Build web applications combining AI and data for the Présidence, in close contact with its users: agile method, short sprints, and continuous improvement driven by user feedback.</li>
-                                <li>Design evaluations of our applications: decide what to measure and why, pick a baseline and metrics, then report results and their limits.</li>
+                                <li>Ship them on a sovereign <span class="nobreak">on-premise</span> AI stack under strict security requirements.</li>
+                                <li>Design evaluations of our applications, including a full infrastructure audit: decide what to measure and why, pick a baseline and metrics, then report results and their limits.</li>
                             </ul>
                         </div>
                         <div class="c-entry">
                             <div class="row"><strong>Research Engineer Intern — Optimal Control &amp; Scientific Computing</strong><span>Jun 2025 – Aug 2025</span></div>
-                            <div class="row italic"><span class="subtitle">IRIT / ENSEEIHT</span><span>Toulouse, France</span></div>
+                            <div class="row italic"><span class="subtitle">IRIT (Toulouse Institute for Research in Computer Science) / ENSEEIHT</span><span>Toulouse, France</span></div>
                             <div class="stack"><em>Stack:</em> Julia, JuMP</div>
                             <ul>
                                 <li>Started and <span class="nobreak">co-developed</span> a test suite against JuMP over 15 problems (objective, initialization, L² error per component), merged into <span class="nobreak">control-toolbox</span>, surfacing solver failures and model mismatches.</li>
@@ -535,13 +543,12 @@
                         <div class="c-entry">
                             <div class="row"><strong>HilbertLM (135M &amp; 163M)</strong><span>Feb 2026 – Mar 2026</span></div>
                             <div><a href="https://baillietn.github.io/HilbertLM-Lab/">baillietn.github.io/<span class="nobreak">HilbertLM-Lab</span></a> | <a href="https://huggingface.co/collections/baillietn/hilbertlm">huggingface.co/collections/baillietn/hilbertlm</a></div>
-                            <div class="stack"><em>Stack:</em> Python, PyTorch, Transformer Engine, PyTorch SDPA, FP8, Hugging Face, BPE</div>
-                            <div><span class="nobreak">20B tokens</span> | <span class="nobreak">about 70 h and 79K tok/s on one RTX 5080 (135M)</span> | <span class="nobreak">4 models on Hugging Face</span></div>
+                            <div class="stack"><em>Stack:</em> PyTorch, Transformer Engine, FP8, GQA, RoPE, SwiGLU, BPE tokenizer, Hugging Face</div>
+                            <div><span class="nobreak">20B tokens</span> | <span class="nobreak"><span class="tilde">~</span>70 h and 79K tok/s on one RTX 5080 (135M)</span> | <span class="nobreak">4 models on Hugging Face</span></div>
                             <ul>
-                                <li>Built two <span class="nobreak">decoder-only</span> transformers from scratch, a <span class="nobreak">Llama-style</span> architecture modeled on <span class="nobreak">SmolLM-135M</span>: 30 layers, GQA (9Q/3KV heads), RoPE, SwiGLU; custom BPE tokenizer (49K vocab).</li>
-                                <li><span class="nobreak">Pre-trained</span> on 20B tokens with a <span class="nobreak">4-stage</span> curriculum (<span class="nobreak">FineWeb-Edu</span>, <span class="nobreak">Python-Edu</span>, FineMath, <span class="nobreak">Cosmopedia-v2</span>); trained the 163M variant in FP8, untying the embeddings that were unstable in FP8.</li>
-                                <li>Recovered from a divergence on math data: restarted from a checkpoint at half the learning rate.</li>
-                                <li><span class="nobreak">Fine-tuned</span> with SFT (100M tokens, 75% SmolTalk); served as a streaming chatbot from a Docker Space.</li>
+                                <li><span class="nobreak">Pre-trained</span> two <span class="nobreak">Llama-style</span> language models from scratch on a <span class="nobreak">4-stage</span>, <span class="nobreak">20B-token</span> curriculum.</li>
+                                <li>Trained the 163M variant in FP8; fixed a divergence on math data by restarting at half the learning rate.</li>
+                                <li><span class="nobreak">Fine-tuned</span> chat models with SFT (100M tokens) and served them as a streaming chatbot (Docker).</li>
                             </ul>
                         </div>
                     </div>
@@ -551,8 +558,13 @@
                     <div class="c-entries">
                         <div class="c-entry">
                             <div class="row"><strong>ENSEEIHT (INP Toulouse)</strong><span>Sep 2023 – Sep 2027 (expected)</span></div>
-                            <div class="row italic"><span class="subtitle">Diplôme d’Ingénieur (MSc equivalent), Computer Science &amp; Engineering</span><span>Toulouse, France</span></div>
+                            <div class="row italic"><span class="subtitle">MSc in Computer Science &amp; Engineering</span><span>Toulouse, France</span></div>
                             <p>Deep learning, machine learning, numerical methods, optimization, HPC, big data. Gap year 2026–27.</p>
+                        </div>
+                        <div class="c-entry">
+                            <div class="row"><strong>Lycée Chaptal</strong><span>Sep 2020 – Jul 2023</span></div>
+                            <div class="row italic"><span class="subtitle">Preparatory program for the French Grandes Écoles, Mathematics &amp; Physics</span><span>Paris, France</span></div>
+                            <p>Intensive undergraduate program preparing for the highly competitive entrance exams to top French engineering schools.</p>
                         </div>
                     </div>
                 </section>

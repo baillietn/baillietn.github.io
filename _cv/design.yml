@@ -1,0 +1,221 @@
+# Content of the Design CV: the CV page (cv/index.html) and its A4 PDF.
+# The Classic CVs (A4 and US Letter) have their own file: _cv/classic.yml.
+# Run ./generate-cv.sh after editing. The page must fit on one A4 sheet.
+#
+# Text fields accept **bold**; no HTML, no LaTeX. Dates are "YYYY-MM" or "present".
+#
+# `sections` is the main column, in order. To add a section, add an item to the list:
+#
+#   - title: Publications          # heading
+#     entries:                     # a list of entries ...
+#       - title: "..."             #   (all fields but `title` are optional)
+#         organization: "..."
+#         location: "..."            # city
+#         start: "2026-01"
+#         end: present               # or "YYYY-MM"; add `expected: true` for a future end
+#         tech: [Python, PyTorch]
+#         description: "..."
+#         bullets:
+#           - "..."
+#
+#   - title: About me
+#     text: "..."                  # ... or a paragraph instead of entries
+#
+# An education entry gives `degree` and `school` instead of `title`: it shows as
+# "degree — school".
+#
+# `style: projects` on a section renders its entries as project cards (name, links, metrics,
+# tech, description); `featured: true` makes the large highlighted card.
+
+meta:
+  title: "Nicolas Bailliet — CV | LLM Engineering & Data Science"
+  description: "Nicolas Bailliet — CV. LLM Engineering & Data Science. HilbertLM (LLMs from scratch), Data Scientist intern at the French Presidency, ENSEEIHT."
+  og_title: "Nicolas Bailliet — CV | LLM Engineering & Data Science"
+  og_description: "LLM Engineering & Data Science · HilbertLM · French Presidency · ENSEEIHT — view the full CV."
+  og_image: https://baillietn.github.io/figures/og-cv.jpg
+  url: https://baillietn.github.io/cv/
+
+# Contact details: keep them identical in classic.yml (the generator checks).
+identity:
+  name: Nicolas Bailliet
+  title: "LLM Engineering & Data Science"
+  photo: figures/Nicolas.jpg
+  phone: "+33 6 51 75 16 99"
+  email: nicolas.bailliet@etu.toulouse-inp.fr
+  location: Paris, France
+  links:
+    - id: github
+      label: github.com/baillietn
+      url: https://github.com/baillietn
+    - id: linkedin
+      label: linkedin.com/in/nbailliet
+      url: https://linkedin.com/in/nbailliet
+    - id: hf
+      label: hf.co/baillietn
+      url: https://huggingface.co/baillietn
+    - id: portfolio
+      label: baillietn.github.io
+      url: https://baillietn.github.io
+
+availability:
+  badge: "Open to internship · mid-March 2027"           # the pill under the photo
+  seeking: "Seeking a 4-month end-of-studies internship in LLM engineering outside France from mid-March 2027"
+  # The line of facts under `seeking`, joined with " · ".
+  details:
+    - Flexible start
+    - EU citizen
+    - Open to relocation
+    - Based in Paris
+    - Mandatory internship, school agreement
+
+sections:
+  - title: Professional Profile
+    text: >-
+      Engineering student (MSc) in Computer Science at ENSEEIHT (INP Toulouse),
+      with a background in mathematics and numerical optimization, currently
+      working as a **Data Scientist intern** at the **French Presidency**
+      (Présidence de la République Française) during a gap year. Looking for an
+      **LLM engineering** internship outside France: training, evaluating and
+      serving language models.
+
+  - title: Professional Experience
+    entries:
+      - title: "Data Scientist Intern · French Presidency"
+        organization: Présidence de la République Française
+        location: Paris
+        start: "2026-09"
+        end: "2027-02"
+        tech: [vLLM, FastAPI, React, Podman, CI/CD, GitLab]
+        bullets:
+          - >-
+            Fully implemented features on various AI projects, including a
+            multimodal conversational agent, image generation and analysis, and the
+            evolution of an open-source speech-to-text tool.
+          - >-
+            Build web applications combining AI and data for the Présidence, in
+            close contact with its users: agile method, short sprints, and
+            continuous improvement driven by user feedback.
+          - >-
+            Ship them on a sovereign on-premise AI stack under strict security
+            requirements.
+          - >-
+            Design evaluations of our applications, including a full infrastructure
+            audit: decide what to measure and why, pick a baseline and metrics, then
+            report results and their limits.
+      - title: "Research Engineer Intern — Optimal Control & Scientific Computing"
+        organization: IRIT (Toulouse Institute for Research in Computer Science) / ENSEEIHT
+        location: Toulouse
+        start: "2025-06"
+        end: "2025-08"
+        tech: [Julia, JuMP]
+        bullets:
+          - >-
+            Contributed to control-toolbox, an open-source Julia ecosystem for
+            optimal control: bug fixing and numerical validation.
+          - >-
+            Started and co-developed a test suite against JuMP over 15 problems
+            (objective, initialization, L² error per component), merged into
+            control-toolbox, surfacing solver failures and model mismatches.
+          - Wrote unit tests and API docs through pull requests and peer reviews.
+
+  - title: Projects
+    style: projects
+    entries:
+      - title: "HilbertLM (135M & 163M)"
+        featured: true
+        links:
+          - label: Live demo
+            url: https://baillietn.github.io/HilbertLM-Lab/
+            display: baillietn.github.io/HilbertLM-Lab
+          - label: Hugging Face
+            url: https://huggingface.co/collections/baillietn/hilbertlm
+            display: huggingface.co/collections/baillietn/hilbertlm
+        metrics:
+          - "20B tokens"
+          - "~70 h and 79K tok/s on one RTX 5080 (135M)"
+          - "4 models on Hugging Face"
+        tech: [PyTorch, Transformer Engine, FP8, GQA, RoPE, SwiGLU, BPE tokenizer, Hugging Face]
+        description: >-
+          Pre-trained two Llama-style language models from scratch on a 4-stage,
+          20B-token curriculum. Trained the 163M variant in FP8 and fixed a
+          divergence on math data by restarting at half the learning rate.
+          Fine-tuned chat models with SFT (100M tokens) and served them as a
+          streaming chatbot.
+      - title: "Sopra Steria–ENSEEIHT · Water Quality IBD Prediction"
+        tech: [Python, TensorFlow/Keras, scikit-learn, pandas]
+        description: >-
+          Neural network predicting Biological Diatom Index for river ecosystem
+          monitoring. 70+ environmental features from Naïades DB (2000–2025);
+          BatchNorm & Dropout; anomaly detection & feature importance analysis.
+      - title: "ENM–ENSEEIHT · Deep Learning Practical Modules"
+        tech: [Python, PyTorch, Jupyter]
+        description: >-
+          Completed 8 progressive ML modules covering: NN fundamentals, CNNs,
+          attention mechanisms, transformers, semantic segmentation, GANs/WGAN,
+          quantile regression, learning-to-rank (RankNet + curriculum learning).
+
+  - title: Education
+    entries:
+      - degree: "MSc in Computer Science & Engineering"
+        school: "ENSEEIHT (INP Toulouse)"
+        location: Toulouse
+        start: "2023-09"
+        end: "2027-09"
+        expected: true
+        description: "Deep learning, machine learning, numerical methods, optimization, HPC, big data. Gap year 2026–27."
+      - degree: "Preparatory program for the French Grandes Écoles, Mathematics & Physics"
+        school: "Lycée Chaptal"
+        location: Paris
+        start: "2020-09"
+        end: "2023-07"
+        description: "Intensive undergraduate program preparing for the highly competitive entrance exams to top French engineering schools."
+
+# Sidebar. A skill is either a plain keyword or {name, level};
+# levels are Advanced, Proficient or Intermediate.
+skills:
+  - category: "Machine Learning & LLMs"
+    items:
+      - name: "LLM architecture (GQA, RoPE, SwiGLU)"
+        level: Proficient
+      - name: "Pre-training (data, curriculum, BPE)"
+        level: Proficient
+      - name: "Fine-tuning (SFT)"
+        level: Proficient
+      - name: "Mixed precision (BF16, FP8)"
+        level: Intermediate
+      - name: "Inference & deployment (Hugging Face, vLLM)"
+        level: Intermediate
+  - category: "Numerical & Optimization"
+    items:
+      - name: "Numerical optimization (constrained)"
+        level: Advanced
+      - name: "Optimal control · ODE solvers (shooting · MPC)"
+        level: Proficient
+  - category: "Frameworks & Tools"
+    items:
+      - Python
+      - PyTorch
+      - Hugging Face
+      - vLLM
+      - Transformer Engine
+      - JAX/Flax
+      - NumPy
+      - scikit-learn
+      - FastAPI
+      - React
+      - Julia
+      - SQL
+      - Git
+      - CI/CD
+      - Podman
+      - Linux
+      - HPC
+
+# code: fr, en or es (picks the flag). Keep identical in classic.yml (the generator checks).
+languages:
+  - code: fr
+    name: French
+    level: Native
+  - code: en
+    name: English
+    level: Professional

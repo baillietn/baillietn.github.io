@@ -1,6 +1,7 @@
 {# Body of the Classic CV. The order of this file is the reading order of the PDF. #}
 {% macro place(entry) %}{{ [entry.location, entry.country] | select | join(', ') }}{% endmacro %}
-<div class="classic-cv">
+{# `fit` below 1 scales the whole page down to fit a shorter sheet (US Letter). #}
+<div class="classic-cv"{% if fit < 1 %} style="zoom: {{ fit }}"{% endif %}>
     <header class="classic-header">
         <h1>{{ cv.identity.name }}</h1>
         <p>{{ [cv.identity.phone] | select | join }}{% if cv.identity.phone %} | {% endif %}<a href="mailto:{{ cv.identity.email }}">{{ cv.identity.email }}</a> | {{ cv.identity.location }}</p>
@@ -12,9 +13,9 @@
 
     {% for section in cv.sections %}
     <section>
-        <h2>{{ section.classic_title or section.title }}</h2>
+        <h2>{{ section.title }}</h2>
         {% if section.text %}
-        <p class="justify">{{ (section.classic_text or section.text) | plain }}</p>
+        <p class="justify">{{ section.text | plain }}</p>
         {% endif %}
         {% if section.entries %}
         <div class="c-entries">
@@ -36,10 +37,10 @@
                 <p class="justify">{{ entry.description | plain }}</p>
                 {% endif %}
                 {% else %}
-                <div class="row"><strong>{{ entry.school or entry.classic_title or entry.title }}</strong>{% if entry.start %}<span>{{ dates(entry.start, entry.end, entry.expected) }}</span>{% endif %}</div>
+                <div class="row"><strong>{{ entry.school or entry.title }}</strong>{% if entry.start %}<span>{{ dates(entry.start, entry.end, entry.expected) }}</span>{% endif %}</div>
                 {# The employer line holds the employer only, so that an ATS fills its "Company" field
                    correctly; the stack gets its own line. #}
-                {% set subtitle = entry.degree or entry.classic_organization or entry.organization %}
+                {% set subtitle = entry.degree or entry.organization %}
                 {% if subtitle or place(entry) %}
                 <div class="row italic"><span class="subtitle">{{ subtitle }}</span>{% if place(entry) %}<span>{{ place(entry) }}</span>{% endif %}</div>
                 {% endif %}
